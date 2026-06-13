@@ -21,10 +21,17 @@ void DrawGameObject(Entity& entity, Entity player, MyCamera& camera)
     double objXPx;
     double objYPx;
 
-    objXPx = originXPx + (entity.x - player.x) * pxPerGameUnit;
-    objYPx = originYPx - (entity.y - player.y) * pxPerGameUnit;
-    camera.x = player.x;
-    camera.y = player.y;
+    if (camera.latch)
+    {
+        objXPx = originXPx + (entity.x - player.x) * pxPerGameUnit;
+        objYPx = originYPx - (entity.y - player.y) * pxPerGameUnit;
+        camera.x = player.x;
+        camera.y = player.y;
+    } else
+    {
+        objXPx = originXPx + (entity.x - camera.x) * pxPerGameUnit;
+        objYPx = originYPx - (entity.y - camera.y) * pxPerGameUnit;
+    }
 
     double objWidthPx = entity.width * pxPerGameUnit;
     double objHeightPx = entity.height * pxPerGameUnit;
@@ -41,8 +48,18 @@ void Renderer::DrawFrame(Game& game)
 {
     BeginDrawing();
     ClearBackground(RAYWHITE);
+
     for (auto& e : game.entities)
         DrawGameObject(e, game.player, game.camera);
     DrawGameObject(game.player, game.player, game.camera);
+
+    const int hx = 10, hy = 10, lineH = 20, fontSize = 16;
+    const Color dim = DARKGRAY;
+
+    DrawText(TextFormat("FPS: %.3f", 1.0f / GetFrameTime()), hx, hy, fontSize, dim);
+    DrawText("Arrow keys: move player", hx, hy + lineH, fontSize, dim);
+    DrawText("WASD: move camera", hx, hy + lineH * 2, fontSize, dim);
+    DrawText("L: latch / unlatch camera", hx, hy + lineH * 3, fontSize, dim);
+
     EndDrawing();
 }

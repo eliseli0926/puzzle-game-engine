@@ -39,7 +39,8 @@ add_executable(puzzle_game_engine
         world/EntityId.h
         world/GameColor.h
         systems/InputManager/InputManager.cpp
-        systems/InputManager/InputManager.h)
+        systems/InputManager/InputManager.h
+        world/EntityTypes.h)
 
 target_link_libraries(puzzle_game_engine PRIVATE raylib)
 target_include_directories(puzzle_game_engine PRIVATE ${RAYLIB_ROOT}/src)

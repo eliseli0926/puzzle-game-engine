@@ -9,9 +9,10 @@
 #include "GameColor.h"
 #include "Entity.h"
 
+constexpr float frameDt = 1 / 60.0f;
+
 struct World
 {
-    static constexpr float frameDt = 1 / 60.0f;
     GameColor backgroundColor = rayWhite;
     std::vector<Entity> entities;
 

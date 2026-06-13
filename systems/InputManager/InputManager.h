@@ -9,6 +9,14 @@ struct InputManager
 {
     bool moveLeft = false;
     bool moveRight = false;
+    bool moveUp = false;
+    bool moveDown = false;
+
+    bool cameraUp = false;
+    bool cameraDown = false;
+    bool cameraLeft = false;
+    bool cameraRight = false;
+    bool cameraLatch = false;
 
     void Update();
 };

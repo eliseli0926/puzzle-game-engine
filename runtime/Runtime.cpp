@@ -21,7 +21,6 @@ int Runtime::run(int windowWidth, int windowHeight, const std::string& windowTit
     {
         inputManager.Update();
         game.Update(inputManager);
-        game.Update();
         Renderer::DrawFrame(game);
     }
 
