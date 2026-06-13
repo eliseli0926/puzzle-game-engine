@@ -1,2 +1,2 @@
 # puzzle-game-engine
-Game engine built for making 2D puzzle games similar to Sally Face
+Game engine built for making a Sally Face fan game
