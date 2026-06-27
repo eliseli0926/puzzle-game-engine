@@ -55,7 +55,6 @@ void Renderer::DrawFrame(Game& game)
 
     const int hx = 10, hy = 10, lineH = 20, fontSize = 16;
     const Color dim = DARKGRAY;
-
     DrawText(TextFormat("FPS: %.3f", 1.0f / GetFrameTime()), hx, hy, fontSize, dim);
     DrawText("Arrow keys: move player", hx, hy + lineH, fontSize, dim);
     DrawText("WASD: move camera", hx, hy + lineH * 2, fontSize, dim);
