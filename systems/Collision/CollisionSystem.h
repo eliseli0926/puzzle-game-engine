@@ -1,0 +1,14 @@
+//
+// Created by Elise Li on 2026/7/9.
+//
+
+#ifndef PUZZLE_GAME_ENGINE_COLLISIONSYSTEM_H
+#define PUZZLE_GAME_ENGINE_COLLISIONSYSTEM_H
+
+
+class CollisionSystem
+{
+};
+
+
+#endif //PUZZLE_GAME_ENGINE_COLLISIONSYSTEM_H

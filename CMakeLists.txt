@@ -40,7 +40,9 @@ add_executable(puzzle_game_engine
         world/GameColor.h
         systems/InputManager/InputManager.cpp
         systems/InputManager/InputManager.h
-        world/EntityTypes.h)
+        world/EntityTypes.h
+        systems/Collision/CollisionSystem.cpp
+        systems/Collision/CollisionSystem.h)
 
 target_link_libraries(puzzle_game_engine PRIVATE raylib)
 target_include_directories(puzzle_game_engine PRIVATE ${RAYLIB_ROOT}/src)
