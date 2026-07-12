@@ -7,18 +7,18 @@
 #include <vector>
 #include "world/Entity.h"
 #include "world/MyCamera.h"
-#include "world/EntityTypes.h"
+#include "world/EngineTypes.h"
 #include "systems/InputManager/InputManager.h"
 
 struct Game
 {
     std::vector<Entity> entities;
     MyCamera camera;
-    Entity player { .width = 0.2f,  .height = 0.2f,  .speed = 0.5f, .color = blue,  .type = ENTITY_TYPE_PLAYER };
-    Entity leftBorder { .x = -1.0f,  .width = 0.05f,  .height = 1.05f, .color = blue,  .type = ENTITY_TYPE_BORDER };
-    Entity rightBorder { .x = 1.0f,  .width = 0.05f,  .height = 1.05f, .color = blue,  .type = ENTITY_TYPE_BORDER };
-    Entity topBorder { .y = 0.5f,  .width = 2.0f,  .height = 0.05f, .color = blue,  .type = ENTITY_TYPE_BORDER };
-    Entity bottomBorder { .y = -0.5f,  .width = 2.0f,  .height = 0.05f, .color = blue,  .type = ENTITY_TYPE_BORDER };
+    Entity player { .width = 0.2f,  .height = 0.2f, .cWidth = 0.2f, .cHeight = 0.2f, .speed = 0.5f, .color = blue,  .type = ENTITY_TYPE_PLAYER };
+    Entity leftBorder { .x = -1.0f,  .width = 0.05f,  .height = 1.05f, .cWidth = 0.05f, .cHeight = 1.05f, .color = blue,  .type = ENTITY_TYPE_BORDER };
+    Entity rightBorder { .x = 1.0f,  .width = 0.05f,  .height = 1.05f, .cWidth = 0.05f, .cHeight = 1.05f, .color = blue,  .type = ENTITY_TYPE_BORDER };
+    Entity topBorder { .y = 0.5f,  .width = 2.0f,  .height = 0.05f, .cWidth = 2.0f, .cHeight = 0.05f, .color = blue,  .type = ENTITY_TYPE_BORDER };
+    Entity bottomBorder { .y = -0.5f,  .width = 2.0f,  .height = 0.05f, .cWidth = 2.0f, .cHeight = 0.05f, .color = blue,  .type = ENTITY_TYPE_BORDER };
 
 
     void onStart();

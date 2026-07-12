@@ -5,7 +5,7 @@
 #ifndef PUZZLE_GAME_ENGINE_ENTITY_H
 #define PUZZLE_GAME_ENGINE_ENTITY_H
 #include "GameColor.h"
-#include "EntityTypes.h"
+#include "EngineTypes.h"
 
 struct Entity
 {
@@ -16,9 +16,12 @@ struct Entity
 
     float width;
     float height;
+    float cWidth;
+    float cHeight;
     float speed;
 
     GameColor color = blue;
+    EntityId id;
     EntityType type;
 };
 

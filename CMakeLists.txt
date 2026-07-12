@@ -4,8 +4,8 @@ project(puzzle_game_engine)
 include(FetchContent)
 FetchContent_Declare(
         raylib
-        GIT_REPOSITORY https://github.com/raysan5/raylib.git
-        GIT_TAG 5.5
+        URL https://github.com/raysan5/raylib/archive/refs/tags/5.5.tar.gz
+        DOWNLOAD_EXTRACT_TIMESTAMP TRUE
 )
 FetchContent_MakeAvailable(raylib)
 
@@ -36,13 +36,12 @@ add_executable(puzzle_game_engine
         world/entity.h
         world/MyCamera.cpp
         world/MyCamera.h
-        world/EntityId.h
         world/GameColor.h
         systems/InputManager/InputManager.cpp
         systems/InputManager/InputManager.h
-        world/EntityTypes.h
+        world/EngineTypes.h
         systems/Collision/CollisionSystem.cpp
         systems/Collision/CollisionSystem.h)
 
 target_link_libraries(puzzle_game_engine PRIVATE raylib)
-target_include_directories(puzzle_game_engine PRIVATE ${RAYLIB_ROOT}/src)
+target_include_directories(puzzle_game_engine PRIVATE ${raylib_SOURCE_DIR}/src)

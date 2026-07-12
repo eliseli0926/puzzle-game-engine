@@ -5,7 +5,6 @@
 #ifndef PUZZLE_GAME_ENGINE_WORLD_H
 #define PUZZLE_GAME_ENGINE_WORLD_H
 #include <vector>
-#include "EntityId.h"
 #include "GameColor.h"
 #include "Entity.h"
 
@@ -19,6 +18,7 @@ struct World
     EntityId createEntity(float x, float y,
                           float vx, float vy,
                           float width, float height,
+                          float cWidth, float cHeight,
                           GameColor color);
 };
 #endif //PUZZLE_GAME_ENGINE_WORLD_H

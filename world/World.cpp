@@ -5,12 +5,13 @@
 #include "World.h"
 
 EntityId World::createEntity(float x, float y, float vx, float vy,
-                              float width, float height, GameColor color)
+                              float width, float height, float cWidth, float cHeight, GameColor color)
 {
     Entity e;
     e.x = x; e.y = y;
     e.vx = vx; e.vy = vy;
     e.width = width; e.height = height;
+    e.cWidth = cWidth; e.cHeight = cHeight;
     e.color = color;
     entities.push_back(e);
     return EntityId{(uint32_t)(entities.size() - 1), 0};

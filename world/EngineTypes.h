@@ -15,5 +15,12 @@ enum EntityType : EntityTypeId
     ENTITY_TYPE_BORDER,
 };
 
+struct EntityId
+{
+    uint32_t EntityIndex;
+    uint32_t generation;
+    bool operator==(const EntityId& entityId) const;
+};
+
 
 #endif //PUZZLE_GAME_ENGINE_ENTITYTYPES_H

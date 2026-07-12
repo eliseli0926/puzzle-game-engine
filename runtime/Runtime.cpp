@@ -7,6 +7,7 @@
 #include "game/Game.h"
 #include "systems/InputManager/InputManager.h"
 #include "systems/Renderer/Renderer.h"
+#include "systems/Collision/CollisionSystem.h"
 
 int Runtime::run(int windowWidth, int windowHeight, const std::string& windowTitle)
 {
@@ -14,6 +15,7 @@ int Runtime::run(int windowWidth, int windowHeight, const std::string& windowTit
     SetTargetFPS(60);
 
     InputManager inputManager;
+    CollisionSystem collisionSystem;
     Game game;
     game.onStart();
 
@@ -21,6 +23,8 @@ int Runtime::run(int windowWidth, int windowHeight, const std::string& windowTit
     {
         inputManager.Update();
         game.Update(inputManager);
+        auto collisions = collisionSystem.detect(game);
+        collisionSystem.resolve(game, collisions);
         Renderer::DrawFrame(game);
     }
 
