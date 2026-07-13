@@ -14,6 +14,7 @@ struct Game
 {
     std::vector<Entity> entities;
     MyCamera camera;
+    bool showCollider;
     Entity player { .width = 0.2f,  .height = 0.2f, .cWidth = 0.2f, .cHeight = 0.2f, .speed = 0.5f, .color = blue,  .type = ENTITY_TYPE_PLAYER };
     Entity leftBorder { .x = -1.0f,  .width = 0.05f,  .height = 1.05f, .cWidth = 0.05f, .cHeight = 1.05f, .color = blue,  .type = ENTITY_TYPE_BORDER };
     Entity rightBorder { .x = 1.0f,  .width = 0.05f,  .height = 1.05f, .cWidth = 0.05f, .cHeight = 1.05f, .color = blue,  .type = ENTITY_TYPE_BORDER };

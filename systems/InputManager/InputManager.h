@@ -18,6 +18,8 @@ struct InputManager
     bool cameraRight = false;
     bool cameraLatch = false;
 
+    bool showCollider = false;
+
     void Update();
 };
 

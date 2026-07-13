@@ -7,7 +7,7 @@
 #include <algorithm>
 #include <cmath>
 
-void DrawGameObject(Entity& entity, Entity player, MyCamera& camera)
+void DrawGameObject(Entity& entity, Entity& player, MyCamera& camera, bool showCollider)
 {
     double windowWidthPx = GetScreenWidth();
     double windowHeightPx = GetScreenHeight();
@@ -18,8 +18,7 @@ void DrawGameObject(Entity& entity, Entity player, MyCamera& camera)
     double originXPx = windowWidthPx / 2;
     double originYPx = windowHeightPx / 2;
 
-    double objXPx;
-    double objYPx;
+    double objXPx, objYPx;
 
     if (camera.latch)
     {
@@ -42,7 +41,19 @@ void DrawGameObject(Entity& entity, Entity player, MyCamera& camera)
                   static_cast<int>(std::round(objHeightPx)),
                   c);
 
-};
+    if (showCollider)
+    {
+        double cWidthPx  = entity.cWidth  * pxPerGameUnit;
+        double cHeightPx = entity.cHeight * pxPerGameUnit;
+        Rectangle rect = {
+            static_cast<float>(std::round(objXPx - cWidthPx  / 2)),
+            static_cast<float>(std::round(objYPx - cHeightPx / 2)),
+            static_cast<float>(std::round(cWidthPx)),
+            static_cast<float>(std::round(cHeightPx))
+        };
+        DrawRectangleLinesEx(rect, 2.0f, RED);
+    }
+}
 
 void Renderer::DrawFrame(Game& game)
 {
@@ -50,8 +61,8 @@ void Renderer::DrawFrame(Game& game)
     ClearBackground(RAYWHITE);
 
     for (auto& e : game.entities)
-        DrawGameObject(e, game.player, game.camera);
-    DrawGameObject(game.player, game.player, game.camera);
+        DrawGameObject(e, game.player, game.camera, game.showCollider);
+    DrawGameObject(game.player, game.player, game.camera, game.showCollider);
 
     const int hx = 10, hy = 10, lineH = 20, fontSize = 16;
     const Color dim = DARKGRAY;
@@ -59,6 +70,7 @@ void Renderer::DrawFrame(Game& game)
     DrawText("Arrow keys: move player", hx, hy + lineH, fontSize, dim);
     DrawText("WASD: move camera", hx, hy + lineH * 2, fontSize, dim);
     DrawText("L: latch / unlatch camera", hx, hy + lineH * 3, fontSize, dim);
+    DrawText("C: show/hide colliders", hx, hy + lineH * 4, fontSize, dim);
 
     EndDrawing();
 }

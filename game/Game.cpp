@@ -36,6 +36,10 @@ void Game::Update(InputManager& inputManager)
         camera.x -= camera.speed * frameDt;
         camera.latch = false;
     }
+    if (inputManager.showCollider)
+    {
+        showCollider = !showCollider;
+    }
 
     player.vx = 0;
     if (inputManager.moveLeft) player.vx = -player.speed;

@@ -17,4 +17,5 @@ void InputManager::Update()
     this->cameraRight = IsKeyDown(KEY_D);
     this->cameraLeft = IsKeyDown(KEY_A);
     this->cameraLatch = IsKeyPressed(KEY_L);
+    this->showCollider = IsKeyPressed(KEY_C);
 }
