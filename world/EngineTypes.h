@@ -8,6 +8,7 @@
 #include <cstdint>
 
 using EntityTypeId = uint16_t;
+using SpriteId = uint16_t;
 
 enum EntityType : EntityTypeId
 {

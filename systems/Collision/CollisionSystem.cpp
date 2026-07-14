@@ -32,8 +32,8 @@ void CollisionSystem::resolve(Game& game, const std::vector<Collision>& collisio
 
 void CollisionSystem::separate(Entity& a, const Entity& b)
 {
-    float overlapX = (a.width + b.width) / 2.0f - std::abs(a.x - b.x);
-    float overlapY = (a.height + b.height) / 2.0f - std::abs(a.y - b.y);
+    float overlapX = (a.cWidth + b.cWidth) / 2.0f - std::abs(a.x - b.x);
+    float overlapY = (a.cHeight + b.cHeight) / 2.0f - std::abs(a.y - b.y);
     if (overlapX < overlapY)
     {
         if (a.x < b.x) a.x -= overlapX;

@@ -21,8 +21,9 @@ struct Entity
     float speed;
 
     GameColor color = blue;
-    EntityId id;
+    EntityId entityId;
     EntityType type;
+    SpriteId spriteId = 0;
 };
 
 

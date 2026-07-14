@@ -9,13 +9,16 @@
 #include "world/MyCamera.h"
 #include "world/EngineTypes.h"
 #include "systems/InputManager/InputManager.h"
+#include "systems/Animation/SpriteManager.h"
 
 struct Game
 {
     std::vector<Entity> entities;
     MyCamera camera;
     bool showCollider;
-    Entity player { .width = 0.2f,  .height = 0.2f, .cWidth = 0.2f, .cHeight = 0.2f, .speed = 0.5f, .color = blue,  .type = ENTITY_TYPE_PLAYER };
+    SpriteManager spriteManager;
+    SpriteId playerSpriteId = spriteManager.createSprite("assets/sprites/player_run.png", 6, 4);
+    Entity player { .width = 0.2f,  .height = 0.2f, .cWidth = 0.1f, .cHeight = 0.1f, .speed = 0.5f, .color = blue, .type = ENTITY_TYPE_PLAYER, .spriteId = playerSpriteId };
     Entity leftBorder { .x = -1.0f,  .width = 0.05f,  .height = 1.05f, .cWidth = 0.05f, .cHeight = 1.05f, .color = blue,  .type = ENTITY_TYPE_BORDER };
     Entity rightBorder { .x = 1.0f,  .width = 0.05f,  .height = 1.05f, .cWidth = 0.05f, .cHeight = 1.05f, .color = blue,  .type = ENTITY_TYPE_BORDER };
     Entity topBorder { .y = 0.5f,  .width = 2.0f,  .height = 0.05f, .cWidth = 2.0f, .cHeight = 0.05f, .color = blue,  .type = ENTITY_TYPE_BORDER };

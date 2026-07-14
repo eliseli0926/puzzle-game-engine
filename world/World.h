@@ -19,6 +19,7 @@ struct World
                           float vx, float vy,
                           float width, float height,
                           float cWidth, float cHeight,
-                          GameColor color);
+                          GameColor color,
+                          SpriteId spriteId);
 };
 #endif //PUZZLE_GAME_ENGINE_WORLD_H

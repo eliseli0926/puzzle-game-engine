@@ -6,8 +6,9 @@
 #include "raylib.h"
 #include <algorithm>
 #include <cmath>
+#include "Animation/Sprite.h"
 
-void DrawGameObject(Entity& entity, Entity& player, MyCamera& camera, bool showCollider)
+void DrawGameObject(Entity& entity, Entity& player, MyCamera& camera, bool showCollider, Game& game)
 {
     double windowWidthPx = GetScreenWidth();
     double windowHeightPx = GetScreenHeight();
@@ -35,11 +36,29 @@ void DrawGameObject(Entity& entity, Entity& player, MyCamera& camera, bool showC
     double objWidthPx = entity.width * pxPerGameUnit;
     double objHeightPx = entity.height * pxPerGameUnit;
     Color c = {entity.color.r, entity.color.g, entity.color.b, entity.color.a};
-    DrawRectangle(static_cast<int>(std::round(objXPx - objWidthPx / 2)),
+
+    Sprite* sprite = entity.spriteId == 0 ? nullptr : game.spriteManager.getSprite(entity.spriteId);
+
+    if (sprite)
+    {
+        Rectangle srcRect = sprite->GetSourceRect(0);
+        DrawTexturePro(sprite->texture2D, srcRect, Rectangle{
+                           static_cast<float>(objXPx - objWidthPx / 2),
+                           static_cast<float>(objYPx - objHeightPx / 2),
+                           static_cast<float>(objWidthPx),
+                           static_cast<float>(objHeightPx)
+                       },
+                       {},
+                       0,
+                       WHITE);
+    } else
+    {
+        DrawRectangle(static_cast<int>(std::round(objXPx - objWidthPx / 2)),
                   static_cast<int>(std::round(objYPx - objHeightPx / 2)),
                   static_cast<int>(std::round(objWidthPx)),
                   static_cast<int>(std::round(objHeightPx)),
                   c);
+    }
 
     if (showCollider)
     {
@@ -61,8 +80,8 @@ void Renderer::DrawFrame(Game& game)
     ClearBackground(RAYWHITE);
 
     for (auto& e : game.entities)
-        DrawGameObject(e, game.player, game.camera, game.showCollider);
-    DrawGameObject(game.player, game.player, game.camera, game.showCollider);
+        DrawGameObject(e, game.player, game.camera, game.showCollider, game);
+    DrawGameObject(game.player, game.player, game.camera, game.showCollider, game);
 
     const int hx = 10, hy = 10, lineH = 20, fontSize = 16;
     const Color dim = DARKGRAY;

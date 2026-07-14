@@ -41,7 +41,11 @@ add_executable(puzzle_game_engine
         systems/InputManager/InputManager.h
         world/EngineTypes.h
         systems/Collision/CollisionSystem.cpp
-        systems/Collision/CollisionSystem.h)
+        systems/Collision/CollisionSystem.h
+        systems/Animation/Sprite.cpp
+        systems/Animation/Sprite.h
+        systems/Animation/SpriteManager.cpp
+        systems/Animation/SpriteManager.h)
 
 target_link_libraries(puzzle_game_engine PRIVATE raylib)
 target_include_directories(puzzle_game_engine PRIVATE ${raylib_SOURCE_DIR}/src)
