@@ -9,6 +9,9 @@
 
 using EntityTypeId = uint16_t;
 using SpriteId = uint16_t;
+constexpr SpriteId INVALID_SPRITE_ID = 0;
+using AnimationTypeId = uint16_t;
+constexpr AnimationTypeId INVALID_ANIMATION_TYPE_ID = 0;
 
 enum EntityType : EntityTypeId
 {

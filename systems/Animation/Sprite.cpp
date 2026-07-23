@@ -12,6 +12,28 @@ Sprite::Sprite(const std::string& sourceFile, uint16_t colCt, uint16_t rowCt) :
     rowHeight = static_cast<uint32_t>(texture2D.height) / rowCt;
 }
 
+Sprite::Sprite(Sprite&& other) noexcept :
+    texture2D(other.texture2D), colCt(other.colCt), rowCt(other.rowCt),
+    colWidth(other.colWidth), rowHeight(other.rowHeight)
+{
+    other.texture2D = Texture2D{};
+}
+
+Sprite& Sprite::operator=(Sprite&& other) noexcept
+{
+    if (this != &other)
+    {
+        UnloadTexture(texture2D);
+        texture2D = other.texture2D;
+        colCt = other.colCt;
+        rowCt = other.rowCt;
+        colWidth = other.colWidth;
+        rowHeight = other.rowHeight;
+        other.texture2D = Texture2D{};
+    }
+    return *this;
+}
+
 Rectangle Sprite::GetSourceRect(uint16_t frameIndex)
 {
     const uint16_t col = static_cast<uint16_t>(frameIndex % colCt);

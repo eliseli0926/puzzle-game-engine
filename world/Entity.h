@@ -6,6 +6,7 @@
 #define PUZZLE_GAME_ENGINE_ENTITY_H
 #include "GameColor.h"
 #include "EngineTypes.h"
+#include "Animation/AnimationData.h"
 
 struct Entity
 {
@@ -23,7 +24,9 @@ struct Entity
     GameColor color = blue;
     EntityId entityId;
     EntityType type;
-    SpriteId spriteId = 0;
+    SpriteId spriteId = INVALID_SPRITE_ID;
+    bool hasAnimation = false;
+    AnimationData animationData;
 };
 
 

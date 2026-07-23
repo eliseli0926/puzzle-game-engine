@@ -51,4 +51,25 @@ void Game::Update(InputManager& inputManager)
 
     player.x += player.vx * frameDt;
     player.y += player.vy * frameDt;
+
+    AnimationTypeId desiredAnimId = player.animationData.animationTypeId;
+    if (player.vy > 0) desiredAnimId = walkUpAnimId;
+    else if (player.vy < 0) desiredAnimId = walkDownAnimId;
+    else if (player.vx < 0) desiredAnimId = walkLeftAnimId;
+    else if (player.vx > 0) desiredAnimId = walkRightAnimId;
+
+    bool moving = player.vx != 0 || player.vy != 0;
+    if (moving)
+    {
+        bool alreadyPlaying = player.animationData.animationTypeId == desiredAnimId
+                            && player.animationData.state == AnimationData::PLAYING;
+        if (!alreadyPlaying)
+            animationSystem.startAnimation(player, desiredAnimId);
+    }
+    else
+    {
+        animationSystem.stopAnimation(player);
+    }
+
+    animationSystem.updateEntity(player, frameDt);
 }

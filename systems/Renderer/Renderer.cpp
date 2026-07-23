@@ -41,7 +41,13 @@ void DrawGameObject(Entity& entity, Entity& player, MyCamera& camera, bool showC
 
     if (sprite)
     {
-        Rectangle srcRect = sprite->GetSourceRect(0);
+        uint16_t frameIndex = 0;
+        if (entity.animationData.animationTypeId != INVALID_ANIMATION_TYPE_ID)
+        {
+            AnimationType* animation = game.animationSystem.getAnimation(entity.animationData.animationTypeId);
+            frameIndex = animation->getCurrentFrameIndex(entity.animationData.progress);
+        }
+        Rectangle srcRect = sprite->GetSourceRect(frameIndex);
         DrawTexturePro(sprite->texture2D, srcRect, Rectangle{
                            static_cast<float>(objXPx - objWidthPx / 2),
                            static_cast<float>(objYPx - objHeightPx / 2),

@@ -21,5 +21,6 @@ struct World
                           float cWidth, float cHeight,
                           GameColor color,
                           SpriteId spriteId);
+    Entity* findEntity(EntityId entityId);
 };
 #endif //PUZZLE_GAME_ENGINE_WORLD_H

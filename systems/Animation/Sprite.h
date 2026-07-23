@@ -12,7 +12,9 @@ struct Sprite
 {
     Texture2D texture2D;
     Sprite(const std::string& sourceFile, uint16_t colCt, uint16_t rowCt);
-    ~Sprite() = default;
+    Sprite(Sprite&& other) noexcept;
+    Sprite& operator=(Sprite&& other) noexcept;
+    ~Sprite() { UnloadTexture(texture2D); }
 
     Rectangle GetSourceRect(uint16_t frameIndex);
 

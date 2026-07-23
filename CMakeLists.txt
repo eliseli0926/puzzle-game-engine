@@ -45,7 +45,10 @@ add_executable(puzzle_game_engine
         systems/Animation/Sprite.cpp
         systems/Animation/Sprite.h
         systems/Animation/SpriteManager.cpp
-        systems/Animation/SpriteManager.h)
+        systems/Animation/SpriteManager.h
+        systems/Animation/AnimationData.h
+        systems/Animation/AnimationSystem.cpp
+        systems/Animation/AnimationSystem.h)
 
 target_link_libraries(puzzle_game_engine PRIVATE raylib)
 target_include_directories(puzzle_game_engine PRIVATE ${raylib_SOURCE_DIR}/src)

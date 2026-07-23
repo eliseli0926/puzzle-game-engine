@@ -18,3 +18,8 @@ EntityId World::createEntity(float x, float y, float vx, float vy,
     entities.push_back(e);
     return EntityId{(uint32_t)(entities.size() - 1), 0};
 }
+
+Entity* World::findEntity(EntityId entityId)
+{
+    return &entities[entityId.EntityIndex];
+}
