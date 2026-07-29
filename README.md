@@ -1,2 +1,8 @@
 # puzzle-game-engine
-Game engine built for making a Sally Face fan game
+Game in progress
+- 2D black-and-white psychological horror
+- Puzzle / Mystery
+- Exploration
+- Story-driven
+
+
