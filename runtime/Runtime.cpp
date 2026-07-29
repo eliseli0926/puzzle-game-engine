@@ -11,6 +11,7 @@
 
 int Runtime::run(int windowWidth, int windowHeight, const std::string& windowTitle)
 {
+    SetConfigFlags(FLAG_WINDOW_RESIZABLE);
     InitWindow(windowWidth, windowHeight, windowTitle.c_str());
     SetTargetFPS(60);
 

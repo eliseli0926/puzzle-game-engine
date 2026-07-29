@@ -7,6 +7,8 @@
 
 #include <cstdint>
 
+constexpr float frameDt = 1 / 60.0f;
+
 using EntityTypeId = uint16_t;
 using SpriteId = uint16_t;
 constexpr SpriteId INVALID_SPRITE_ID = 0;
@@ -17,6 +19,9 @@ enum EntityType : EntityTypeId
 {
     ENTITY_TYPE_PLAYER,
     ENTITY_TYPE_BORDER,
+    ENTITY_TYPE_CANDLE,
+    ENTITY_TYPE_GLASS,
+    ENTITY_TYPE_DRAWER,
 };
 
 struct EntityId

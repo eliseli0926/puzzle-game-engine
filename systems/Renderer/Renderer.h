@@ -7,11 +7,10 @@
 #include "game/Game.h"
 #include "raylib.h"
 
-
 struct Renderer
 {
     static void DrawFrame(Game& game);
-
+    static void DrawGameObject(Entity& entity, Entity& player, MyCamera& camera, bool showCollider, Game& game);
 };
 
 

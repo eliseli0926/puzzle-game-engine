@@ -12,7 +12,7 @@ struct MyCamera
     float y = 0;
     float speed = 0.5;
 
-    bool latch = false;
+    bool latch = true;
 };
 
 

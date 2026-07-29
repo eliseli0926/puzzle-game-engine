@@ -4,6 +4,7 @@
 
 #ifndef PUZZLE_GAME_ENGINE_INPUTMANAGER_H
 #define PUZZLE_GAME_ENGINE_INPUTMANAGER_H
+#include "world/Entity.h"
 
 struct InputManager
 {
@@ -19,8 +20,14 @@ struct InputManager
     bool cameraLatch = false;
 
     bool showCollider = false;
+    bool showInventory = false;
+
+    bool mouseLeftClicked = false;
+    int mouseScreenX = 0;
+    int mouseScreenY = 0;
 
     void Update();
+    bool isMouseOnEntity(Entity entity) const;
 };
 
 

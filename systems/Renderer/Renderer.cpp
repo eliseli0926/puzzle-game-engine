@@ -8,14 +8,12 @@
 #include <cmath>
 #include "Animation/Sprite.h"
 
-void DrawGameObject(Entity& entity, Entity& player, MyCamera& camera, bool showCollider, Game& game)
+static float windowWidthPx;
+static float windowHeightPx;
+static float pxPerGameUnit;
+
+void Renderer::DrawGameObject(Entity& entity, Entity& player, MyCamera& camera, bool showCollider, Game& game)
 {
-    double windowWidthPx = GetScreenWidth();
-    double windowHeightPx = GetScreenHeight();
-
-    double minDim = std::min(windowWidthPx, windowHeightPx);
-    double pxPerGameUnit = minDim / 2;
-
     double originXPx = windowWidthPx / 2;
     double originYPx = windowHeightPx / 2;
 
@@ -82,12 +80,30 @@ void DrawGameObject(Entity& entity, Entity& player, MyCamera& camera, bool showC
 
 void Renderer::DrawFrame(Game& game)
 {
+    windowWidthPx = static_cast<float>(GetScreenWidth());
+    windowHeightPx = static_cast<float>(GetScreenHeight());
+    pxPerGameUnit = std::min(windowWidthPx, windowHeightPx) / 2;
+
     BeginDrawing();
     ClearBackground(RAYWHITE);
 
     for (auto& e : game.entities)
         DrawGameObject(e, game.player, game.camera, game.showCollider, game);
     DrawGameObject(game.player, game.player, game.camera, game.showCollider, game);
+
+    if (game.showInventory)
+    {
+        Sprite* inventory = game.spriteManager.getSprite(game.inventorySpriteId);
+        Rectangle srcRect = inventory->GetSourceRect(0);
+        constexpr float panelSizePx = 300.0f;
+        DrawTexturePro(inventory->texture2D, srcRect, Rectangle{
+                           windowWidthPx / 2.0f - 200.0f,
+                           windowHeightPx / 2.0f - 350.0f,
+                           1.0f * pxPerGameUnit,
+                           0.5f * pxPerGameUnit,
+                       },
+                       {}, 0, WHITE);
+    }
 
     const int hx = 10, hy = 10, lineH = 20, fontSize = 16;
     const Color dim = DARKGRAY;

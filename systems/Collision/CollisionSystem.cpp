@@ -16,6 +16,7 @@ std::vector<Collision> CollisionSystem::detect(Game& game)
     std::vector<Collision> collisions;
     for (auto& e : game.entities)
     {
+        if (e.cWidth == 0 || e.cHeight == 0) continue;
         if (overlaps(game.player, e))
         {
             collisions.push_back({&game.player, &e});
@@ -26,8 +27,8 @@ std::vector<Collision> CollisionSystem::detect(Game& game)
 
 void CollisionSystem::resolve(Game& game, const std::vector<Collision>& collisions)
 {
-    for (auto& c : collisions)
-        separate(*c.a, *c.b);
+    for (auto& col : collisions)
+        separate(*col.a, *col.b);
 }
 
 void CollisionSystem::separate(Entity& a, const Entity& b)

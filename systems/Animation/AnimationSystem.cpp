@@ -3,7 +3,7 @@
 //
 
 #include "AnimationSystem.h"
-#include "world/World.h"
+#include "game/Game.h"
 
 uint16_t AnimationType::getCurrentFrameIndex(float progress)
 {
@@ -28,9 +28,9 @@ void AnimationSystem::startAnimation(Entity& entity, AnimationTypeId animationTy
     animation.state = AnimationData::PLAYING;
 }
 
-void AnimationSystem::startAnimation(World& world, EntityId entityId, AnimationTypeId animationTypeId, float speed)
+void AnimationSystem::startAnimation(Game& game, EntityId entityId, AnimationTypeId animationTypeId, float speed)
 {
-    auto* entity = world.findEntity(entityId);
+    auto* entity = game.findEntity(entityId);
     if (!entity)
         return;
 
@@ -76,8 +76,9 @@ void AnimationSystem::updateEntity(Entity& entity, float dt)
     }
 }
 
-void AnimationSystem::update(World& world, float dt)
+void AnimationSystem::update(Game& game, float dt)
 {
-    for (auto& entity : world.entities)
+    for (auto& entity : game.entities)
         updateEntity(entity, dt);
+    updateEntity(game.player, dt);
 }
