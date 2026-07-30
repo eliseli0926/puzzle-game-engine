@@ -87,9 +87,13 @@ void Renderer::DrawFrame(Game& game)
     BeginDrawing();
     ClearBackground(RAYWHITE);
 
-    for (auto& e : game.entities)
-        DrawGameObject(e, game.player, game.camera, game.showCollider, game);
-    DrawGameObject(game.player, game.player, game.camera, game.showCollider, game);
+    std::vector<Entity*> drawOrder;
+    drawOrder.reserve(game.entities.size() + 1);
+    for (auto& e : game.entities) drawOrder.push_back(&e);
+    drawOrder.push_back(&game.player);
+    std::sort(drawOrder.begin(), drawOrder.end(), [](Entity* a, Entity* b) { return a->y > b->y; });
+
+    for (auto* e : drawOrder) DrawGameObject(*e, game.player, game.camera, game.showCollider, game);
 
     if (game.showInventory)
     {
