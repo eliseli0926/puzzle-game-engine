@@ -12,24 +12,22 @@ static float windowWidthPx;
 static float windowHeightPx;
 static float pxPerGameUnit;
 
-void Renderer::DrawGameObject(Entity& entity, Entity& player, MyCamera& camera, bool showCollider, Game& game)
+static Vector2 WorldToScreen(float worldX, float worldY, Entity& player, MyCamera& camera)
 {
     double originXPx = windowWidthPx / 2;
     double originYPx = windowHeightPx / 2;
-
-    double objXPx, objYPx;
-
     if (camera.latch)
-    {
-        objXPx = originXPx + (entity.x - player.x) * pxPerGameUnit;
-        objYPx = originYPx - (entity.y - player.y) * pxPerGameUnit;
-        camera.x = player.x;
-        camera.y = player.y;
-    } else
-    {
-        objXPx = originXPx + (entity.x - camera.x) * pxPerGameUnit;
-        objYPx = originYPx - (entity.y - camera.y) * pxPerGameUnit;
-    }
+        return Vector2{ static_cast<float>(originXPx + (worldX - player.x) * pxPerGameUnit),
+                         static_cast<float>(originYPx - (worldY - player.y) * pxPerGameUnit) };
+    return Vector2{ static_cast<float>(originXPx + (worldX - camera.x) * pxPerGameUnit),
+                     static_cast<float>(originYPx - (worldY - camera.y) * pxPerGameUnit) };
+}
+
+void Renderer::DrawGameObject(Entity& entity, Entity& player, MyCamera& camera, bool showCollider, Game& game)
+{
+    Vector2 screenPos = WorldToScreen(entity.x, entity.y, player, camera);
+    double objXPx = screenPos.x;
+    double objYPx = screenPos.y;
 
     double objWidthPx = entity.width * pxPerGameUnit;
     double objHeightPx = entity.height * pxPerGameUnit;
@@ -66,11 +64,13 @@ void Renderer::DrawGameObject(Entity& entity, Entity& player, MyCamera& camera, 
 
     if (showCollider)
     {
+        double cXPx = objXPx + entity.cX * pxPerGameUnit;
+        double cYPx = objYPx - entity.cY * pxPerGameUnit;
         double cWidthPx  = entity.cWidth  * pxPerGameUnit;
         double cHeightPx = entity.cHeight * pxPerGameUnit;
         Rectangle rect = {
-            static_cast<float>(std::round(objXPx - cWidthPx  / 2)),
-            static_cast<float>(std::round(objYPx - cHeightPx / 2)),
+            static_cast<float>(std::round(cXPx - cWidthPx  / 2)),
+            static_cast<float>(std::round(cYPx - cHeightPx / 2)),
             static_cast<float>(std::round(cWidthPx)),
             static_cast<float>(std::round(cHeightPx))
         };
@@ -87,6 +87,12 @@ void Renderer::DrawFrame(Game& game)
     BeginDrawing();
     ClearBackground(RAYWHITE);
 
+    if (game.camera.latch)
+    {
+        game.camera.x = game.player.x;
+        game.camera.y = game.player.y;
+    }
+
     std::vector<Entity*> drawOrder;
     drawOrder.reserve(game.entities.size() + 1);
     for (auto& e : game.entities) drawOrder.push_back(&e);
@@ -94,6 +100,20 @@ void Renderer::DrawFrame(Game& game)
     std::sort(drawOrder.begin(), drawOrder.end(), [](Entity* a, Entity* b) { return a->y > b->y; });
 
     for (auto* e : drawOrder) DrawGameObject(*e, game.player, game.camera, game.showCollider, game);
+
+    if (game.playerEnergy < 80)
+    {
+        constexpr float barWidthPx = 80.0f;
+        constexpr float barHeightPx = 5.0f;
+
+        Vector2 playerScreenPos = WorldToScreen(game.player.x, game.player.y, game.player, game.camera);
+        double playerHeightPx = game.player.height * pxPerGameUnit;
+        auto barX = static_cast<int>(playerScreenPos.x - barWidthPx / 2);
+        auto barY = static_cast<int>(playerScreenPos.y - playerHeightPx / 2 + 5.0f);
+        float fillWidthPx = barWidthPx * (game.playerEnergy / 80.0f);
+        DrawRectangle(barX, barY, static_cast<int>(fillWidthPx), static_cast<int>(barHeightPx), LIGHTGRAY);
+        DrawRectangleLines(barX, barY, static_cast<int>(barWidthPx), static_cast<int>(barHeightPx), BLACK);
+    }
 
     if (game.showInventory)
     {
@@ -109,13 +129,16 @@ void Renderer::DrawFrame(Game& game)
                        {}, 0, WHITE);
     }
 
-    const int hx = 10, hy = 10, lineH = 20, fontSize = 16;
+    constexpr int lineH = 20, fontSize = 16, numLines = 6;
+    const int hx = 10;
+    const int hy = static_cast<int>(windowHeightPx) - 10 - fontSize - lineH * (numLines - 1);
     const Color dim = DARKGRAY;
     DrawText(TextFormat("FPS: %.3f", 1.0f / GetFrameTime()), hx, hy, fontSize, dim);
     DrawText("Arrow keys: move player", hx, hy + lineH, fontSize, dim);
-    DrawText("WASD: move camera", hx, hy + lineH * 2, fontSize, dim);
-    DrawText("L: latch / unlatch camera", hx, hy + lineH * 3, fontSize, dim);
-    DrawText("C: show/hide colliders", hx, hy + lineH * 4, fontSize, dim);
+    DrawText("Shift: speedup", hx, hy + lineH * 2, fontSize, dim);
+    DrawText("WASD: move camera", hx, hy + lineH * 3, fontSize, dim);
+    DrawText("L: latch / unlatch camera", hx, hy + lineH * 4, fontSize, dim);
+    DrawText("C: show/hide colliders", hx, hy + lineH * 5, fontSize, dim);
 
     EndDrawing();
 }

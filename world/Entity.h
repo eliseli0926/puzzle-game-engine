@@ -17,6 +17,8 @@ struct Entity
 
     float width;
     float height;
+    float cX;
+    float cY;
     float cWidth;
     float cHeight;
     float speed;

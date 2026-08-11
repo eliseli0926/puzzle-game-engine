@@ -7,8 +7,8 @@
 
 static bool overlaps(const Entity& a, const Entity& b)
 {
-    return std::abs(a.x - b.x) < (a.cWidth + b.cWidth) / 2.0f
-        && std::abs(a.y - b.y) < (a.cHeight + b.cHeight) / 2.0f;
+    return std::abs(a.x + a.cX - b.x - b.cX) < (a.cWidth + b.cWidth) / 2.0f
+        && std::abs(a.y + a.cY - b.y - b.cY) < (a.cHeight + b.cHeight) / 2.0f;
 }
 
 std::vector<Collision> CollisionSystem::detect(Game& game)
@@ -33,16 +33,16 @@ void CollisionSystem::resolve(Game& game, const std::vector<Collision>& collisio
 
 void CollisionSystem::separate(Entity& a, const Entity& b)
 {
-    float overlapX = (a.cWidth + b.cWidth) / 2.0f - std::abs(a.x - b.x);
-    float overlapY = (a.cHeight + b.cHeight) / 2.0f - std::abs(a.y - b.y);
+    float overlapX = (a.cWidth + b.cWidth) / 2.0f - std::abs(a.x + a.cX - b.x - b.cX);
+    float overlapY = (a.cHeight + b.cHeight) / 2.0f - std::abs(a.y + a.cY - b.y - b.cY);
     if (overlapX < overlapY)
     {
-        if (a.x < b.x) a.x -= overlapX;
+        if (a.x + a.cX < b.x + b.cY) a.x -= overlapX;
         else a.x += overlapX;
     }
     else
     {
-        if (a.y < b.y) a.y -= overlapY;
+        if (a.y + a.cY < b.y + b.cY) a.y -= overlapY;
         else a.y += overlapY;
     }
 }

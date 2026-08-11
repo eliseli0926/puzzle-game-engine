@@ -25,11 +25,15 @@ struct Game
     Inventory inventory;
     AnimationTypeId playerIdleAnimId;
     AnimationTypeId walkDownAnimId;
+    AnimationTypeId runDownAnimId;
     AnimationTypeId walkUpAnimId;
+    AnimationTypeId runUpAnimId;
     AnimationTypeId walkLeftAnimId;
+    AnimationTypeId runLeftAnimId;
     AnimationTypeId walkRightAnimId;
-    AnimationTypeId houseAnimId;
+    AnimationTypeId runRightAnimId;
     Entity player;
+    float playerEnergy = 80.0f;
     SpriteId inventorySpriteId = spriteManager.createSprite("assets/sprites/slots.png", 1, 1);
 
     EntityId createEntity(float x, float y, float vx, float vy,

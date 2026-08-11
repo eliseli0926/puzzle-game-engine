@@ -26,6 +26,8 @@ struct InputManager
     int mouseScreenX = 0;
     int mouseScreenY = 0;
 
+    bool speedup = false;
+
     void Update();
     bool isMouseOnEntity(Entity entity) const;
 };

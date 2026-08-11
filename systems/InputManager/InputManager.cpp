@@ -25,6 +25,8 @@ void InputManager::Update()
     auto mousePos = GetMousePosition();
     this->mouseScreenX = (int)mousePos.x;
     this->mouseScreenY = (int)mousePos.y;
+
+    this->speedup = IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);
 }
 
 bool InputManager::isMouseOnEntity(Entity entity) const
