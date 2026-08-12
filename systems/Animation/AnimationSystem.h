@@ -37,7 +37,6 @@ class AnimationSystem
 public:
     AnimationTypeId createAnimation(AnimationPlaybackMode, float defaultDurationS, uint16_t startFrameIndex = 0, uint16_t frameCount = 0);
     static void startAnimation(Entity& entity, AnimationTypeId animationTypeId, float speed = 1);
-    static void startAnimation(Game& game, EntityId entityId, AnimationTypeId animationTypeId, float speed = 1);
     static void stopAnimation(Entity& entity);
     AnimationType* getAnimation(AnimationTypeId animationTypeId);
 

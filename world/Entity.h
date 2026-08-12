@@ -24,7 +24,6 @@ struct Entity
     float speed;
 
     GameColor color = blue;
-    EntityId entityId;
     EntityType type;
     SpriteId spriteId = INVALID_SPRITE_ID;
     bool hasAnimation = false;

@@ -34,13 +34,13 @@ struct Game
     AnimationTypeId runRightAnimId;
     Entity player;
     float playerEnergy = 80.0f;
-    SpriteId inventorySpriteId = spriteManager.createSprite("assets/sprites/slots.png", 1, 1);
+    SpriteId inventorySpriteId;
+    SpriteId roadBlockSpriteId;
+    SpriteId sidewalkMiddleSpriteId;
+    SpriteId sidewalkLeftCornerSpriteId;
+    SpriteId sidewalkRightCornerSpriteId;
 
-    EntityId createEntity(float x, float y, float vx, float vy,
-                          float width, float height,
-                          float cWidth, float cHeight,
-                          GameColor color, SpriteId spriteId);
-    Entity* findEntity(EntityId entityId);
+    Entity* findEntityByType(EntityType type);
     void loadAssets();
 
     void onStart();

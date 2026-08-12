@@ -7,12 +7,13 @@
 #include <algorithm>
 #include <cmath>
 #include "Animation/Sprite.h"
+#include "Tiling.h"
 
 static float windowWidthPx;
 static float windowHeightPx;
 static float pxPerGameUnit;
 
-static Vector2 WorldToScreen(float worldX, float worldY, Entity& player, MyCamera& camera)
+Vector2 Renderer::WorldToScreen(float worldX, float worldY, Entity& player, MyCamera& camera)
 {
     double originXPx = windowWidthPx / 2;
     double originYPx = windowHeightPx / 2;
@@ -21,6 +22,11 @@ static Vector2 WorldToScreen(float worldX, float worldY, Entity& player, MyCamer
                          static_cast<float>(originYPx - (worldY - player.y) * pxPerGameUnit) };
     return Vector2{ static_cast<float>(originXPx + (worldX - camera.x) * pxPerGameUnit),
                      static_cast<float>(originYPx - (worldY - camera.y) * pxPerGameUnit) };
+}
+
+float Renderer::PxPerGameUnit()
+{
+    return pxPerGameUnit;
 }
 
 void Renderer::DrawGameObject(Entity& entity, Entity& player, MyCamera& camera, bool showCollider, Game& game)
@@ -92,6 +98,10 @@ void Renderer::DrawFrame(Game& game)
         game.camera.x = game.player.x;
         game.camera.y = game.player.y;
     }
+
+    Tiling tiling;
+    tiling.DrawRoad(&game);
+    tiling.DrawSidewalk(&game);
 
     std::vector<Entity*> drawOrder;
     drawOrder.reserve(game.entities.size() + 1);

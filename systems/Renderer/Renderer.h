@@ -11,6 +11,8 @@ struct Renderer
 {
     static void DrawFrame(Game& game);
     static void DrawGameObject(Entity& entity, Entity& player, MyCamera& camera, bool showCollider, Game& game);
+    static Vector2 WorldToScreen(float worldX, float worldY, Entity& player, MyCamera& camera);
+    static float PxPerGameUnit();
 };
 
 

@@ -49,7 +49,9 @@ add_executable(puzzle_game_engine
         systems/Animation/AnimationSystem.h
         systems/InventorySystem/Inventory.cpp
         systems/InventorySystem/Inventory.h
-        game/GameAssets.cpp)
+        game/GameAssets.cpp
+        systems/Renderer/Tiling.cpp
+        systems/Renderer/Tiling.h)
 
 target_link_libraries(puzzle_game_engine PRIVATE raylib)
 target_include_directories(puzzle_game_engine PRIVATE ${raylib_SOURCE_DIR}/src)

@@ -6,24 +6,12 @@
 #include <cmath>
 #include <algorithm>
 
-EntityId Game::createEntity(float x, float y, float vx, float vy,
-                             float width, float height, float cWidth,
-                             float cHeight, GameColor color, SpriteId spriteId)
+Entity* Game::findEntityByType(EntityType type)
 {
-    Entity e;
-    e.x = x; e.y = y;
-    e.vx = vx; e.vy = vy;
-    e.width = width; e.height = height;
-    e.cWidth = cWidth; e.cHeight = cHeight;
-    e.color = color;
-    e.spriteId = spriteId;
-    entities.push_back(e);
-    return EntityId{(uint32_t)(entities.size() - 1), 0};
-}
-
-Entity* Game::findEntity(EntityId entityId)
-{
-    return &entities[entityId.EntityIndex];
+    for (auto& e : entities)
+        if (e.type == type)
+            return &e;
+    return nullptr;
 }
 
 void Game::onStart()

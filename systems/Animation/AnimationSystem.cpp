@@ -28,15 +28,6 @@ void AnimationSystem::startAnimation(Entity& entity, AnimationTypeId animationTy
     animation.state = AnimationData::PLAYING;
 }
 
-void AnimationSystem::startAnimation(Game& game, EntityId entityId, AnimationTypeId animationTypeId, float speed)
-{
-    auto* entity = game.findEntity(entityId);
-    if (!entity)
-        return;
-
-    startAnimation(*entity, animationTypeId, speed);
-}
-
 void AnimationSystem::stopAnimation(Entity& entity)
 {
     entity.animationData.progress = 0;
