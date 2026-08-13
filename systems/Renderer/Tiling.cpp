@@ -21,12 +21,15 @@ void Tiling::DrawRoad(Game* game)
     float pxPerUnit = Renderer::PxPerGameUnit();
 
     constexpr float tileWorldSize = 0.1f;
-    constexpr float halfCoverage = 4.0f;
+    constexpr float xLeftCoverage = 6.0f;
+    constexpr float xRightCoverage = 1.5f;
+    constexpr float yTopCoverage = 2.0f;
+    constexpr float yBottomCoverage = 5.0f;
     float tilePx = tileWorldSize * pxPerUnit;
 
-    for (float wy = -halfCoverage; wy < halfCoverage; wy += tileWorldSize)
+    for (float wy = -yBottomCoverage; wy < yTopCoverage; wy += tileWorldSize)
     {
-        for (float wx = -halfCoverage; wx < halfCoverage; wx += tileWorldSize)
+        for (float wx = -xLeftCoverage; wx < xRightCoverage; wx += tileWorldSize)
         {
             Vector2 screenPos = Renderer::WorldToScreen(wx, wy, game->player, game->camera);
             DrawTile(roadSprite, screenPos, tilePx, tilePx);
@@ -63,14 +66,15 @@ void Tiling::DrawSidewalk(Game* game)
     Sprite* rightCorner = game->spriteManager.getSprite(game->sidewalkRightCornerSpriteId);
 
     DrawSidewalkRow(game, { ENTITY_TYPE_HOUSE_18, ENTITY_TYPE_HOUSE_19 }, middle, leftCorner, rightCorner);
-    DrawSidewalkRow(game, { ENTITY_TYPE_HOUSE_13, ENTITY_TYPE_HOUSE_14, ENTITY_TYPE_HOUSE_15, ENTITY_TYPE_HOUSE_16, ENTITY_TYPE_HOUSE_17 },
-                     middle, leftCorner, rightCorner);
+    DrawSidewalkRow(game, { ENTITY_TYPE_HOUSE_13, ENTITY_TYPE_HOUSE_14, ENTITY_TYPE_HOUSE_15, ENTITY_TYPE_HOUSE_16, ENTITY_TYPE_HOUSE_17 }, middle, leftCorner, rightCorner);
+    DrawSidewalkRow(game, { ENTITY_TYPE_HOUSE_11, ENTITY_TYPE_HOUSE_12 }, middle, leftCorner, rightCorner);
+    DrawSidewalkRow(game, { ENTITY_TYPE_HOUSE_6, ENTITY_TYPE_HOUSE_7, ENTITY_TYPE_HOUSE_8, ENTITY_TYPE_HOUSE_9, ENTITY_TYPE_HOUSE_10 }, middle, leftCorner, rightCorner);
 
     if (Entity* church = game->findEntityByType(ENTITY_TYPE_CHURCH))
     {
         constexpr float tileWorldWidth = 0.9f;
         constexpr float tileWorldHeight = 0.6f;
-        constexpr float sidewalkYOffset = 0.55f;
+        constexpr float sidewalkYOffset = 0.53f;
         float pxPerUnit = Renderer::PxPerGameUnit();
         float widthPx = tileWorldWidth * pxPerUnit;
         float heightPx = tileWorldHeight * pxPerUnit;
@@ -78,6 +82,24 @@ void Tiling::DrawSidewalk(Game* game)
         Vector2 screenPosLeft = Renderer::WorldToScreen(church->x-0.2f, church->y - sidewalkYOffset, game->player, game->camera);
         Vector2 screenPosRight = Renderer::WorldToScreen(church->x+0.2f, church->y - sidewalkYOffset, game->player, game->camera);
         DrawTile(middle, screenPosMiddle, widthPx, heightPx);
+        DrawTile(leftCorner, screenPosLeft, widthPx, heightPx);
+        DrawTile(rightCorner, screenPosRight, widthPx, heightPx);
+    }
+
+    if (Entity* school = game->findEntityByType(ENTITY_TYPE_SCHOOL))
+    {
+        constexpr float tileWorldWidth = 0.9f;
+        constexpr float tileWorldHeight = 0.6f;
+        constexpr float sidewalkYOffset = 0.57f;
+        float pxPerUnit = Renderer::PxPerGameUnit();
+        float widthPx = tileWorldWidth * pxPerUnit;
+        float heightPx = tileWorldHeight * pxPerUnit;
+        Vector2 screenPosMiddle1 = Renderer::WorldToScreen(school->x-0.2f, school->y - sidewalkYOffset, game->player, game->camera);
+        Vector2 screenPosMiddle2 = Renderer::WorldToScreen(school->x+0.2f, school->y - sidewalkYOffset, game->player, game->camera);
+        Vector2 screenPosLeft = Renderer::WorldToScreen(school->x-0.55f, school->y - sidewalkYOffset, game->player, game->camera);
+        Vector2 screenPosRight = Renderer::WorldToScreen(school->x+0.55f, school->y - sidewalkYOffset, game->player, game->camera);
+        DrawTile(middle, screenPosMiddle1, widthPx, heightPx);
+        DrawTile(middle, screenPosMiddle2, widthPx, heightPx);
         DrawTile(leftCorner, screenPosLeft, widthPx, heightPx);
         DrawTile(rightCorner, screenPosRight, widthPx, heightPx);
     }

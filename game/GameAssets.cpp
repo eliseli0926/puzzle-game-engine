@@ -2,6 +2,39 @@
 // Created by Elise Li on 2026/7/23.
 //
 #include "Game.h"
+#include <initializer_list>
+
+namespace
+{
+    constexpr float kHouseWidth = 0.8f;
+    constexpr float kHouseHeight = 0.9f;
+    constexpr float kHouseCollisionOffsetX = -0.02f;
+    constexpr float kHouseCollisionOffsetY = -0.08f;
+    constexpr float kHouseCollisionWidth = 0.46f;
+    constexpr float kHouseCollisionHeight = 0.52f;
+    constexpr float kHouseSpacingX = 0.42f;
+
+    Entity makeHouse(float x, float y, EntityType type, SpriteId spriteId)
+    {
+        return Entity {
+            .x = x, .y = y,
+            .width = kHouseWidth, .height = kHouseHeight,
+            .cX = kHouseCollisionOffsetX, .cY = kHouseCollisionOffsetY,
+            .cWidth = kHouseCollisionWidth, .cHeight = kHouseCollisionHeight,
+            .type = type, .spriteId = spriteId
+        };
+    }
+
+    void addHouseRow(std::vector<Entity>& entities, float startX, float y, float spacing, SpriteId spriteId, std::initializer_list<EntityType> types)
+    {
+        float x = startX;
+        for (EntityType type : types)
+        {
+            entities.push_back(makeHouse(x, y, type, spriteId));
+            x -= spacing;
+        }
+    }
+}
 
 void Game::loadAssets()
 {
@@ -15,35 +48,33 @@ void Game::loadAssets()
     runLeftAnimId = animationSystem.createAnimation(LOOP, 0.6f, 18, 6);
     walkRightAnimId = animationSystem.createAnimation(LOOP, 0.8f, 24, 6);
     runRightAnimId = animationSystem.createAnimation(LOOP, 0.6f, 24, 6);
-    player = Entity { .x = -1.0f,  .y = 0.0f,  .width = 0.3f,  .height = 0.3f,  .cY = -0.08f,  .cWidth = 0.11f, .cHeight = 0.06f, .speed = 0.3f, .color = blue, .type = ENTITY_TYPE_PLAYER, .spriteId = playerSpriteId, .animationData = { .animationTypeId = walkDownAnimId } };
+    player = Entity { .x = -2.03f,  .y = -1.25f,  .width = 0.3f,  .height = 0.3f,  .cY = -0.08f,  .cWidth = 0.11f, .cHeight = 0.06f, .speed = 0.3f, .color = blue, .type = ENTITY_TYPE_PLAYER, .spriteId = playerSpriteId, .animationData = { .animationTypeId = walkDownAnimId } };
+
     SpriteId houseSpriteId = spriteManager.createSprite("assets/sprites/house.png", 1, 1);
-    Entity house19 { .x = 0.0f,  .y = 1.1f,  .width =  0.8f,  .height = 0.9f,  .cX = -0.02f,  .cY = -0.08f,  .cWidth = 0.46f,  .cHeight = 0.52f,  .type = ENTITY_TYPE_HOUSE_19,  .spriteId = houseSpriteId };
-    entities.push_back(house19);
-    Entity house18 { .x = -0.42f, .y = 1.1f,  .width =  0.8f,  .height = 0.9f,  .cX = -0.02f,  .cY = -0.08f,  .cWidth = 0.46f,  .cHeight = 0.52f,  .type = ENTITY_TYPE_HOUSE_18,  .spriteId = houseSpriteId };
-    entities.push_back(house18);
-    Entity house17 { .x = -1.1f, .y = 0.5f,  .width =  0.8f,  .height = 0.9f,  .cX = -0.02f,  .cY = -0.08f,  .cWidth = 0.46f,  .cHeight = 0.52f,  .type = ENTITY_TYPE_HOUSE_17,  .spriteId = houseSpriteId };
-    entities.push_back(house17);
-    Entity house16 { .x = -1.52f, .y = 0.5f,  .width =  0.8f,  .height = 0.9f,  .cX = -0.02f,  .cY = -0.08f,  .cWidth = 0.46f,  .cHeight = 0.52f,  .type = ENTITY_TYPE_HOUSE_16,  .spriteId = houseSpriteId };
-    entities.push_back(house16);
-    Entity house15 { .x = -1.94f, .y = 0.5f,  .width =  0.8f,  .height = 0.9f,  .cX = -0.02f,  .cY = -0.08f,  .cWidth = 0.46f,  .cHeight = 0.52f,  .type = ENTITY_TYPE_HOUSE_15,  .spriteId = houseSpriteId };
-    entities.push_back(house15);
-    Entity house14 { .x = -2.36f, .y = 0.5f,  .width =  0.8f,  .height = 0.9f,  .cX = -0.02f,  .cY = -0.08f,  .cWidth = 0.46f,  .cHeight = 0.52f,  .type = ENTITY_TYPE_HOUSE_14,  .spriteId = houseSpriteId };
-    entities.push_back(house14);
-    Entity house13 { .x = -2.78f, .y = 0.5f,  .width =  0.8f,  .height = 0.9f,  .cX = -0.02f,  .cY = -0.08f,  .cWidth = 0.46f,  .cHeight = 0.52f,  .type = ENTITY_TYPE_HOUSE_13,  .spriteId = houseSpriteId };
-    entities.push_back(house13);
+    addHouseRow(entities, 0.0f, 1.1f, kHouseSpacingX, houseSpriteId,{ ENTITY_TYPE_HOUSE_19, ENTITY_TYPE_HOUSE_18 });
+    addHouseRow(entities, -1.1f, 0.5f, kHouseSpacingX, houseSpriteId,{ ENTITY_TYPE_HOUSE_17, ENTITY_TYPE_HOUSE_16, ENTITY_TYPE_HOUSE_15, ENTITY_TYPE_HOUSE_14, ENTITY_TYPE_HOUSE_13 });
 
     SpriteId churchSpriteId = spriteManager.createSprite("assets/sprites/church.png", 1, 1);
-    Entity church { .x = 0.3f,  .y = -0.6f,  .width =  1.2f,  .height = 1.2f,  .cX = -0.008f,  .cY = -0.1f,  .cWidth = 0.87f,  .cHeight = 0.91f,  .type = ENTITY_TYPE_CHURCH,  .spriteId = churchSpriteId };
+    Entity church { .x = 0.5f,  .y = -0.65f,  .width =  1.2f,  .height = 1.2f,  .cX = -0.008f,  .cY = -0.12f,  .cWidth = 0.87f,  .cHeight = 0.9f,  .type = ENTITY_TYPE_CHURCH,  .spriteId = churchSpriteId };
     entities.push_back(church);
 
-    Entity house12 { .x = -1.1f, .y = -0.8f,  .width =  0.8f,  .height = 0.9f,  .cX = -0.02f,  .cY = -0.08f,  .cWidth = 0.46f,  .cHeight = 0.52f,  .type = ENTITY_TYPE_HOUSE_12,  .spriteId = houseSpriteId };
-    entities.push_back(house12);
-    Entity house11 { .x = -1.1f, .y = -0.8f,  .width =  0.8f,  .height = 0.9f,  .cX = -0.02f,  .cY = -0.08f,  .cWidth = 0.46f,  .cHeight = 0.52f,  .spriteId = houseSpriteId };
-    entities.push_back(house12);
+    addHouseRow(entities, -1.1f, -0.85f, kHouseSpacingX, houseSpriteId,{ ENTITY_TYPE_HOUSE_12, ENTITY_TYPE_HOUSE_11 });
 
     inventorySpriteId = spriteManager.createSprite("assets/sprites/slots.png", 1, 1);
     roadBlockSpriteId = spriteManager.createSprite("assets/sprites/road_block.png", 1, 1);
     sidewalkMiddleSpriteId = spriteManager.createSprite("assets/sprites/sidewalk_middle.png", 1, 1);
     sidewalkLeftCornerSpriteId = spriteManager.createSprite("assets/sprites/sidewalk_left_corner.png", 1, 1);
     sidewalkRightCornerSpriteId = spriteManager.createSprite("assets/sprites/sidewalk_right_corner.png", 1, 1);
+    SpriteId archwayLeftSpriteId = spriteManager.createSprite("assets/sprites/archway_left.png", 1, 1);
+    SpriteId archwayRightSpriteId = spriteManager.createSprite("assets/sprites/archway_right.png", 1, 1);
+    Entity archwayRight { .x = -2.028f, .y = -1.22f,  .width =  0.82f,  .height = 1.33f,  .cX = 0.2f,  .cY = 0.08f,  .cWidth = 0.17f,  .cHeight = 0.35f,  .spriteId = archwayRightSpriteId };
+    entities.push_back(archwayRight);
+    Entity archwayLeft { .x = -2.031f, .y = -1.3f,  .width =  0.82f,  .height = 1.04f,  .cX = -0.21f,  .cY = -0.21f,  .cWidth = 0.18f,  .cHeight = 0.45f,  .spriteId = archwayLeftSpriteId };
+    entities.push_back(archwayLeft);
+
+    addHouseRow(entities, -2.525f, -1.41f, kHouseSpacingX, houseSpriteId,{ ENTITY_TYPE_HOUSE_10, ENTITY_TYPE_HOUSE_9, ENTITY_TYPE_HOUSE_8, ENTITY_TYPE_HOUSE_7, ENTITY_TYPE_HOUSE_6 });
+
+    SpriteId schoolSpriteId = spriteManager.createSprite("assets/sprites/school.png", 1, 1);
+    Entity school { .x = -3.0f,  .y = -3.0f,  .width =  1.8f,  .height = 1.6f,  .cX = 0.0f,  .cY = -0.2f,  .cWidth = 1.58f,  .cHeight = 0.75f,  .type = ENTITY_TYPE_SCHOOL,  .spriteId = schoolSpriteId };
+    entities.push_back(school);
 }

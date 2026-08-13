@@ -12,6 +12,7 @@
 static float windowWidthPx;
 static float windowHeightPx;
 static float pxPerGameUnit;
+constexpr float kZoom = 1.3f;
 
 Vector2 Renderer::WorldToScreen(float worldX, float worldY, Entity& player, MyCamera& camera)
 {
@@ -88,7 +89,7 @@ void Renderer::DrawFrame(Game& game)
 {
     windowWidthPx = static_cast<float>(GetScreenWidth());
     windowHeightPx = static_cast<float>(GetScreenHeight());
-    pxPerGameUnit = std::min(windowWidthPx, windowHeightPx) / 2;
+    pxPerGameUnit = std::min(windowWidthPx, windowHeightPx) / 2 * kZoom;
 
     BeginDrawing();
     ClearBackground(RAYWHITE);
