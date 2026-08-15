@@ -35,10 +35,12 @@ struct Game
     Entity player;
     float playerEnergy = 80.0f;
     SpriteId inventorySpriteId;
-    SpriteId roadBlockSpriteId;
+    SpriteId brickRoadSpriteId;
+    SpriteId asphaltRoadSpriteId;
     SpriteId sidewalkMiddleSpriteId;
     SpriteId sidewalkLeftCornerSpriteId;
     SpriteId sidewalkRightCornerSpriteId;
+    SpriteId charsSpriteSheetId;
 
     Entity* findEntityByType(EntityType type);
     void loadAssets();

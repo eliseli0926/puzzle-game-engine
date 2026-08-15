@@ -15,21 +15,35 @@ static void DrawTile(Sprite* sprite, Vector2 screenPos, float widthPx, float hei
         Rectangle{ screenPos.x - widthPx / 2, screenPos.y - heightPx / 2, widthPx, heightPx },{}, 0, WHITE);
 }
 
-void Tiling::DrawRoad(Game* game)
+void Tiling::DrawBrickRoad(Game* game, float centerX, float centerY, float width, float height)
 {
-    Sprite* roadSprite = game->spriteManager.getSprite(game->roadBlockSpriteId);
-    float pxPerUnit = Renderer::PxPerGameUnit();
+    Sprite* roadSprite = game->spriteManager.getSprite(game->brickRoadSpriteId);
+    const float pxPerUnit = Renderer::PxPerGameUnit();
 
     constexpr float tileWorldSize = 0.1f;
-    constexpr float xLeftCoverage = 6.0f;
-    constexpr float xRightCoverage = 1.5f;
-    constexpr float yTopCoverage = 2.0f;
-    constexpr float yBottomCoverage = 5.0f;
-    float tilePx = tileWorldSize * pxPerUnit;
+    const float tilePx = tileWorldSize * pxPerUnit;
 
-    for (float wy = -yBottomCoverage; wy < yTopCoverage; wy += tileWorldSize)
+    for (float wy = centerY-height/2; wy < centerY+height/2; wy += tileWorldSize)
     {
-        for (float wx = -xLeftCoverage; wx < xRightCoverage; wx += tileWorldSize)
+        for (float wx = centerX-width/2; wx < centerX+width/2; wx += tileWorldSize)
+        {
+            Vector2 screenPos = Renderer::WorldToScreen(wx, wy, game->player, game->camera);
+            DrawTile(roadSprite, screenPos, tilePx, tilePx);
+        }
+    }
+}
+
+void Tiling::DrawAsphaltRoad(Game* game, float centerX, float centerY, float width, float height)
+{
+    Sprite* roadSprite = game->spriteManager.getSprite(game->asphaltRoadSpriteId);
+    const float pxPerUnit = Renderer::PxPerGameUnit();
+
+    constexpr float tileWorldSize = 0.1f;
+    const float tilePx = tileWorldSize * pxPerUnit;
+
+    for (float wy = centerY-height/2; wy < centerY+height/2; wy += tileWorldSize)
+    {
+        for (float wx = centerX-width/2; wx < centerY+width/2; wx += tileWorldSize)
         {
             Vector2 screenPos = Renderer::WorldToScreen(wx, wy, game->player, game->camera);
             DrawTile(roadSprite, screenPos, tilePx, tilePx);

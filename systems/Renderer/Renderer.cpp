@@ -8,11 +8,12 @@
 #include <cmath>
 #include "Animation/Sprite.h"
 #include "Tiling.h"
+#include "CharMapping.h"
 
 static float windowWidthPx;
 static float windowHeightPx;
 static float pxPerGameUnit;
-constexpr float kZoom = 1.3f;
+constexpr float kZoom = 0.5f;
 
 Vector2 Renderer::WorldToScreen(float worldX, float worldY, Entity& player, MyCamera& camera)
 {
@@ -69,6 +70,23 @@ void Renderer::DrawGameObject(Entity& entity, Entity& player, MyCamera& camera, 
                   c);
     }
 
+    if (entity.type >= ENTITY_TYPE_HOUSE_1 && entity.type <= ENTITY_TYPE_HOUSE_19)
+    {
+        constexpr float charWorldSize = 0.05f;
+        constexpr float charWorldGap = 0.018f;
+        constexpr float houseNumWorldOffsetX = 0.045f;
+        constexpr float houseNumWorldOffsetY = 0.19f;
+        float charSizePx = charWorldSize * pxPerGameUnit;
+        float charGapPx = charWorldGap * pxPerGameUnit;
+
+        int houseNum = entity.type - ENTITY_TYPE_HOUSE_1 + 1;
+        std::string numText = (houseNum < 10 ? "0" : "") + std::to_string(houseNum);
+
+        Vector2 numScreenPos = WorldToScreen(entity.x - houseNumWorldOffsetX, entity.y - houseNumWorldOffsetY, player, camera);
+        Sprite* charsSprite = game.spriteManager.getSprite(game.charsSpriteSheetId);
+        CharMapping::DrawText(*charsSprite, numText, numScreenPos.x, numScreenPos.y, charSizePx, charGapPx);
+    }
+
     if (showCollider)
     {
         double cXPx = objXPx + entity.cX * pxPerGameUnit;
@@ -100,9 +118,9 @@ void Renderer::DrawFrame(Game& game)
         game.camera.y = game.player.y;
     }
 
-    Tiling tiling;
-    tiling.DrawRoad(&game);
-    tiling.DrawSidewalk(&game);
+    Tiling::DrawBrickRoad(&game, -1.5f, -0.2f, 4.0f, 2.0f);
+    Tiling::DrawBrickRoad(&game, -2.0f, -0.8f, 4.0f, 2.0f);
+    Tiling::DrawSidewalk(&game);
 
     std::vector<Entity*> drawOrder;
     drawOrder.reserve(game.entities.size() + 1);

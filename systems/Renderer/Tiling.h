@@ -9,8 +9,9 @@
 
 struct Tiling
 {
-    void DrawSidewalk(Game *game);
-    void DrawRoad(Game *game);
+    static void DrawSidewalk(Game *game);
+    static void DrawBrickRoad(Game *game, float centerX, float centerY, float width, float height);
+    static void DrawAsphaltRoad(Game *game, float centerX, float centerY, float width, float height);
 };
 
 
