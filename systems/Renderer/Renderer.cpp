@@ -13,7 +13,7 @@
 static float windowWidthPx;
 static float windowHeightPx;
 static float pxPerGameUnit;
-constexpr float kZoom = 1.0f;
+constexpr float kZoom = 1.5f;
 
 Vector2 Renderer::WorldToScreen(float worldX, float worldY, Entity& player, MyCamera& camera)
 {
@@ -119,6 +119,7 @@ void Renderer::DrawFrame(Game& game)
     }
 
     Tiling::LoadTiling(&game);
+    Tiling::DrawSidewalk(&game);
 
     std::vector<Entity*> drawOrder;
     drawOrder.reserve(game.entities.size() + 1);
@@ -169,7 +170,7 @@ void Renderer::DrawFrame(Game& game)
     DrawText("WASD: move camera", hx, hy + lineH * 3, fontSize, dim);
     DrawText("L: latch / unlatch camera", hx, hy + lineH * 4, fontSize, dim);
     DrawText("C: show/hide colliders", hx, hy + lineH * 5, fontSize, dim);
-    DrawText("T: show/hide placement grid", hx, hy + lineH * 6, fontSize, dim);
+    DrawText("G: show/hide placement grid", hx, hy + lineH * 6, fontSize, dim);
     DrawText("B: show/hide grid bounds", hx, hy + lineH * 7, fontSize, dim);
 
     EndDrawing();

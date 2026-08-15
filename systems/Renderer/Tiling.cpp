@@ -5,9 +5,9 @@
 #include "Tiling.h"
 #include "Renderer.h"
 #include "raylib.h"
-#include "Animation/Sprite.h"
 #include <vector>
 #include <cmath>
+#include <unordered_set>
 
 static void DrawTile(Sprite* sprite, Vector2 screenPos, float widthPx, float heightPx)
 {
@@ -30,19 +30,15 @@ static Rectangle CellWorldRect(int cellId)
     return Rectangle{ kGridMinX + col * kGridCellSize, kGridMinY + row * kGridCellSize, kGridCellSize, kGridCellSize };
 }
 
-static void DrawRoadCell(Sprite* roadSprite, Game* game, float cellCenterX, float cellCenterY)
+void Tiling::DrawGround(Game* game, const std::vector<int>& cellIds, SpriteId spriteId)
 {
-    constexpr float tileWorldSize = 0.1f;
-    const float pxPerUnit = Renderer::PxPerGameUnit();
-    const float tilePx = tileWorldSize * pxPerUnit;
-
-    for (float wy = cellCenterY - kGridCellSize / 2; wy < cellCenterY + kGridCellSize / 2; wy += tileWorldSize)
+    Sprite* roadSprite = game->spriteManager.getSprite(spriteId);
+    for (int cellId : cellIds)
     {
-        for (float wx = cellCenterX - kGridCellSize / 2; wx < cellCenterX + kGridCellSize / 2; wx += tileWorldSize)
-        {
-            Vector2 screenPos = Renderer::WorldToScreen(wx, wy, game->player, game->camera);
-            DrawTile(roadSprite, screenPos, tilePx, tilePx);
-        }
+        Rectangle rect = CellWorldRect(cellId);
+        const float pxPerUnit = Renderer::PxPerGameUnit();
+        Vector2 screenPos = Renderer::WorldToScreen(rect.x + kGridCellSize / 2, rect.y + kGridCellSize / 2, game->player, game->camera);
+        DrawTile(roadSprite, screenPos, 0.2f*pxPerUnit, 0.2f*pxPerUnit);
     }
 }
 
@@ -53,24 +49,21 @@ std::vector<int> Tiling::CellRange(int fromCellId, int toCellId)
     return cellIds;
 }
 
-void Tiling::DrawBrickRoad(Game* game, const std::vector<int>& cellIds)
+std::vector<int> Tiling::Cells(std::initializer_list<std::vector<int>> cellGroups)
 {
-    Sprite* roadSprite = game->spriteManager.getSprite(game->brickRoadSpriteId);
-    for (int cellId : cellIds)
-    {
-        Rectangle rect = CellWorldRect(cellId);
-        DrawRoadCell(roadSprite, game, rect.x + kGridCellSize / 2, rect.y + kGridCellSize / 2);
-    }
+    std::vector<int> merged;
+    for (const auto& group : cellGroups) merged.insert(merged.end(), group.begin(), group.end());
+    return merged;
 }
 
-void Tiling::DrawAsphaltRoad(Game* game, const std::vector<int>& cellIds)
+void Tiling::DrawGroundFillRemaining(Game* game, const std::vector<int>& excludeCellIds, SpriteId spriteId)
 {
-    Sprite* roadSprite = game->spriteManager.getSprite(game->asphaltRoadSpriteId);
-    for (int cellId : cellIds)
-    {
-        Rectangle rect = CellWorldRect(cellId);
-        DrawRoadCell(roadSprite, game, rect.x + kGridCellSize / 2, rect.y + kGridCellSize / 2);
-    }
+    std::unordered_set<int> exclude(excludeCellIds.begin(), excludeCellIds.end());
+    std::vector<int> remaining;
+    remaining.reserve(kGridCols * kGridRows);
+    for (int cellId = 0; cellId < kGridCols * kGridRows; cellId++)
+        if (!exclude.count(cellId)) remaining.push_back(cellId);
+    DrawGround(game, remaining, spriteId);
 }
 
 void Tiling::DrawGridOverlay(Game* game)
@@ -100,7 +93,7 @@ void Tiling::DrawGridOverlay(Game* game)
             Vector2 screenPos = Renderer::WorldToScreen(cellCenterX, cellCenterY, game->player, game->camera);
             Rectangle rect{ screenPos.x - cellPx / 2, screenPos.y - cellPx / 2, cellPx, cellPx };
             DrawRectangleLinesEx(rect, 1.0f, gridColor);
-            DrawText(TextFormat("%d", cellId), static_cast<int>(rect.x + 2), static_cast<int>(rect.y + 2), 10, gridColor);
+            DrawText(TextFormat("%d", cellId), static_cast<int>(rect.x + 8), static_cast<int>(rect.y + 8), 30, gridColor);
         }
     }
 }
@@ -154,6 +147,7 @@ void Tiling::DrawSidewalk(Game* game)
     DrawSidewalkRow(game, { ENTITY_TYPE_HOUSE_13, ENTITY_TYPE_HOUSE_14, ENTITY_TYPE_HOUSE_15, ENTITY_TYPE_HOUSE_16, ENTITY_TYPE_HOUSE_17 }, middle, leftCorner, rightCorner);
     DrawSidewalkRow(game, { ENTITY_TYPE_HOUSE_11, ENTITY_TYPE_HOUSE_12 }, middle, leftCorner, rightCorner);
     DrawSidewalkRow(game, { ENTITY_TYPE_HOUSE_6, ENTITY_TYPE_HOUSE_7, ENTITY_TYPE_HOUSE_8, ENTITY_TYPE_HOUSE_9, ENTITY_TYPE_HOUSE_10 }, middle, leftCorner, rightCorner);
+    DrawSidewalkRow(game, { ENTITY_TYPE_HOUSE_1, ENTITY_TYPE_HOUSE_2, ENTITY_TYPE_HOUSE_3, ENTITY_TYPE_HOUSE_4, ENTITY_TYPE_HOUSE_5 }, middle, leftCorner, rightCorner);
 
     if (Entity* church = game->findEntityByType(ENTITY_TYPE_CHURCH))
     {

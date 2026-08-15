@@ -48,20 +48,36 @@ void Game::loadAssets()
     runLeftAnimId = animationSystem.createAnimation(LOOP, 0.6f, 18, 6);
     walkRightAnimId = animationSystem.createAnimation(LOOP, 0.8f, 24, 6);
     runRightAnimId = animationSystem.createAnimation(LOOP, 0.6f, 24, 6);
-    player = Entity { .x = -2.03f,  .y = -1.25f,  .width = 0.3f,  .height = 0.3f,  .cY = -0.08f,  .cWidth = 0.11f, .cHeight = 0.06f, .speed = 0.3f, .color = blue, .type = ENTITY_TYPE_PLAYER, .spriteId = playerSpriteId, .animationData = { .animationTypeId = walkDownAnimId } };
+    player = Entity { .x = 0.2f,  .y = 0.3f,  .width = 0.3f,  .height = 0.3f,  .cY = -0.08f,  .cWidth = 0.11f, .cHeight = 0.06f, .speed = 0.3f, .color = blue, .type = ENTITY_TYPE_PLAYER, .spriteId = playerSpriteId, .animationData = { .animationTypeId = walkDownAnimId } };
 
     SpriteId houseSpriteId = spriteManager.createSprite("assets/sprites/house.png", 1, 1);
     addHouseRow(entities, 0.0f, 0.8f, kHouseSpacingX, houseSpriteId,{ ENTITY_TYPE_HOUSE_19, ENTITY_TYPE_HOUSE_18 });
     addHouseRow(entities, -1.1f, 0.3f, kHouseSpacingX, houseSpriteId,{ ENTITY_TYPE_HOUSE_17, ENTITY_TYPE_HOUSE_16, ENTITY_TYPE_HOUSE_15, ENTITY_TYPE_HOUSE_14, ENTITY_TYPE_HOUSE_13 });
 
     SpriteId churchSpriteId = spriteManager.createSprite("assets/sprites/church.png", 1, 1);
-    Entity church { .x = 0.9f,  .y = -1.0f,  .width =  1.2f,  .height = 1.2f,  .cX = -0.008f,  .cY = -0.12f,  .cWidth = 0.87f,  .cHeight = 0.9f,  .type = ENTITY_TYPE_CHURCH,  .spriteId = churchSpriteId };
+    Entity church { .x = 2.0f,  .y = -1.0f,  .width =  1.2f,  .height = 1.2f,  .cX = -0.008f,  .cY = -0.12f,  .cWidth = 0.87f,  .cHeight = 0.9f,  .type = ENTITY_TYPE_CHURCH,  .spriteId = churchSpriteId };
     entities.push_back(church);
 
     addHouseRow(entities, -1.1f, -0.8f, kHouseSpacingX, houseSpriteId,{ ENTITY_TYPE_HOUSE_12, ENTITY_TYPE_HOUSE_11 });
 
     inventorySpriteId = spriteManager.createSprite("assets/sprites/slots.png", 1, 1);
-    brickRoadSpriteId = spriteManager.createSprite("assets/sprites/brick_road.png", 1, 1);
+    brickRoadCompleteSpriteId = spriteManager.createSprite("assets/sprites/brick_road_complete.png", 1, 1);
+    brickRoadRight1SpriteId = spriteManager.createSprite("assets/sprites/brick_road_right1.png", 1, 1);
+    brickRoadRight2SpriteId = spriteManager.createSprite("assets/sprites/brick_road_right2.png", 1, 1);
+    brickRoadRight3SpriteId = spriteManager.createSprite("assets/sprites/brick_road_right3.png", 1, 1);
+    brickRoadLeft1SpriteId = spriteManager.createSprite("assets/sprites/brick_road_left1.png", 1, 1);
+    brickRoadLeft2SpriteId = spriteManager.createSprite("assets/sprites/brick_road_left2.png", 1, 1);
+    brickRoadLeft3SpriteId = spriteManager.createSprite("assets/sprites/brick_road_left3.png", 1, 1);
+    brickRoadTop1SpriteId = spriteManager.createSprite("assets/sprites/brick_road_top1.png", 1, 1);
+    brickRoadTop2SpriteId = spriteManager.createSprite("assets/sprites/brick_road_top2.png", 1, 1);
+    brickRoadTop3SpriteId = spriteManager.createSprite("assets/sprites/brick_road_top3.png", 1, 1);
+    brickRoadBottom1SpriteId = spriteManager.createSprite("assets/sprites/brick_road_bottom1.png", 1, 1);
+    brickRoadBottom2SpriteId = spriteManager.createSprite("assets/sprites/brick_road_bottom2.png", 1, 1);
+    brickRoadBottom3SpriteId = spriteManager.createSprite("assets/sprites/brick_road_bottom3.png", 1, 1);
+    brickRoadTopLeftSpriteId = spriteManager.createSprite("assets/sprites/brick_road_top_left.png", 1, 1);
+    brickRoadTopRightSpriteId = spriteManager.createSprite("assets/sprites/brick_road_top_right.png", 1, 1);
+    brickRoadBottomLeftSpriteId = spriteManager.createSprite("assets/sprites/brick_road_bottom_left.png", 1, 1);
+    brickRoadBottomRightSpriteId = spriteManager.createSprite("assets/sprites/brick_road_bottom_right.png", 1, 1);
     asphaltRoadSpriteId = spriteManager.createSprite("assets/sprites/asphalt_road.png", 1, 1);
     sidewalkMiddleSpriteId = spriteManager.createSprite("assets/sprites/sidewalk_middle.png", 1, 1);
     sidewalkLeftCornerSpriteId = spriteManager.createSprite("assets/sprites/sidewalk_left_corner.png", 1, 1);
@@ -73,15 +89,30 @@ void Game::loadAssets()
     Entity archwayLeft { .x = -2.031f, .y = -1.34f,  .width =  0.82f,  .height = 1.045f,  .cX = -0.21f,  .cY = -0.2f,  .cWidth = 0.18f,  .cHeight = 0.42f,  .spriteId = archwayLeftSpriteId };
     entities.push_back(archwayLeft);
 
-    addHouseRow(entities, -2.525f, -1.41f, kHouseSpacingX, houseSpriteId,{ ENTITY_TYPE_HOUSE_10, ENTITY_TYPE_HOUSE_9, ENTITY_TYPE_HOUSE_8, ENTITY_TYPE_HOUSE_7, ENTITY_TYPE_HOUSE_6 });
+    addHouseRow(entities, -2.525f, -1.38f, kHouseSpacingX, houseSpriteId,{ ENTITY_TYPE_HOUSE_10, ENTITY_TYPE_HOUSE_9, ENTITY_TYPE_HOUSE_8, ENTITY_TYPE_HOUSE_7, ENTITY_TYPE_HOUSE_6 });
+    addHouseRow(entities, -2.525f, -2.48f, kHouseSpacingX, houseSpriteId,{ ENTITY_TYPE_HOUSE_5, ENTITY_TYPE_HOUSE_4, ENTITY_TYPE_HOUSE_3, ENTITY_TYPE_HOUSE_2, ENTITY_TYPE_HOUSE_1 });
 
     SpriteId schoolSpriteId = spriteManager.createSprite("assets/sprites/school.png", 1, 1);
-    Entity school { .x = -3.0f,  .y = -3.5f,  .width =  1.8f,  .height = 1.6f,  .cX = 0.0f,  .cY = -0.2f,  .cWidth = 1.58f,  .cHeight = 0.75f,  .type = ENTITY_TYPE_SCHOOL,  .spriteId = schoolSpriteId };
+    Entity school { .x = 0.5f,  .y = -3.25f,  .width =  1.8f,  .height = 1.7f,  .cX = 0.0f,  .cY = -0.2f,  .cWidth = 1.58f,  .cHeight = 0.75f,  .type = ENTITY_TYPE_SCHOOL,  .spriteId = schoolSpriteId };
     entities.push_back(school);
 
     charsSpriteSheetId = spriteManager.createSprite("assets/sprites/chars.png", 10, 8);
 
     SpriteId streetlampSpriteId = spriteManager.createSprite("assets/sprites/street_lamp.png", 1, 1);
-    Entity streetlamp_1 { .x = 0.0f, .y = 0.4f,  .width = 0.6f,  .height = 0.6f,  .spriteId = streetlampSpriteId };
-    entities.push_back(streetlamp_1);
+    Entity streetlamp_19 { .x = 0.19f, .y = 0.35f,  .width = 0.7f,  .height = 0.9f,  .cX = 0.02f,  .cY = -0.08f,  .cWidth = 0.06f,  .cHeight = 0.02f,  .spriteId = streetlampSpriteId };
+    entities.push_back(streetlamp_19);
+    Entity streetlamp_17 { .x = -0.87f, .y = -0.15f,  .width = 0.7f,  .height = 0.9f,  .cX = 0.02f,  .cY = -0.08f,  .cWidth = 0.06f,  .cHeight = 0.02f,  .spriteId = streetlampSpriteId };
+    entities.push_back(streetlamp_17);
+    Entity streetlamp_14 { .x = -2.13f, .y = -0.15f,  .width = 0.7f,  .height = 0.9f,  .cX = 0.02f,  .cY = -0.08f,  .cWidth = 0.06f,  .cHeight = 0.02f,  .spriteId = streetlampSpriteId };
+    entities.push_back(streetlamp_14);
+    Entity streetlamp_12 { .x = -0.87f, .y = -1.25f,  .width = 0.7f,  .height = 0.9f,  .cX = 0.02f,  .cY = -0.08f,  .cWidth = 0.06f,  .cHeight = 0.02f,  .spriteId = streetlampSpriteId };
+    entities.push_back(streetlamp_12);
+    Entity streetlamp_10 { .x = -2.29f, .y = -1.83f,  .width = 0.7f,  .height = 0.9f,  .cX = 0.02f,  .cY = -0.08f,  .cWidth = 0.06f,  .cHeight = 0.02f,  .spriteId = streetlampSpriteId };
+    entities.push_back(streetlamp_10);
+    Entity streetlamp_7 { .x = -3.55f, .y = -1.83f,  .width = 0.7f,  .height = 0.9f,  .cX = 0.02f,  .cY = -0.08f,  .cWidth = 0.06f,  .cHeight = 0.02f,  .spriteId = streetlampSpriteId };
+    entities.push_back(streetlamp_7);
+    Entity streetlamp_5 { .x = -2.29f, .y = -2.93f,  .width = 0.7f,  .height = 0.9f,  .cX = 0.02f,  .cY = -0.08f,  .cWidth = 0.06f,  .cHeight = 0.02f,  .spriteId = streetlampSpriteId };
+    entities.push_back(streetlamp_5);
+    Entity streetlamp_2 { .x = -3.55f, .y = -2.93f,  .width = 0.7f,  .height = 0.9f,  .cX = 0.02f,  .cY = -0.08f,  .cWidth = 0.06f,  .cHeight = 0.02f,  .spriteId = streetlampSpriteId };
+    entities.push_back(streetlamp_2);
 }
