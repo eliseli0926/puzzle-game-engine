@@ -20,6 +20,8 @@ void InputManager::Update()
     this->cameraLatch = IsKeyPressed(KEY_L);
     this->showCollider = IsKeyPressed(KEY_C);
     this->showInventory = IsKeyPressed(KEY_I);
+    this->showGrid = IsKeyPressed(KEY_T);
+    this->showGridBounds = IsKeyPressed(KEY_B);
 
     this->mouseLeftClicked = IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
     auto mousePos = GetMousePosition();

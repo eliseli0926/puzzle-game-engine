@@ -7,6 +7,7 @@
 #include "raylib.h"
 #include "Animation/Sprite.h"
 #include <vector>
+#include <cmath>
 
 static void DrawTile(Sprite* sprite, Vector2 screenPos, float widthPx, float heightPx)
 {
@@ -15,17 +16,29 @@ static void DrawTile(Sprite* sprite, Vector2 screenPos, float widthPx, float hei
         Rectangle{ screenPos.x - widthPx / 2, screenPos.y - heightPx / 2, widthPx, heightPx },{}, 0, WHITE);
 }
 
-void Tiling::DrawBrickRoad(Game* game, float centerX, float centerY, float width, float height)
-{
-    Sprite* roadSprite = game->spriteManager.getSprite(game->brickRoadSpriteId);
-    const float pxPerUnit = Renderer::PxPerGameUnit();
+static constexpr float kGridCellSize = 0.2f;
+static constexpr float kGridMinX = -14.0f;
+static constexpr float kGridMinY = -6.0f;
+static constexpr int kGridCols = 100;
+static constexpr int kGridRows = 60;
+static constexpr float kGridOverlayRadius = 3.0f;
 
+static Rectangle CellWorldRect(int cellId)
+{
+    int col = cellId % kGridCols;
+    int row = cellId / kGridCols;
+    return Rectangle{ kGridMinX + col * kGridCellSize, kGridMinY + row * kGridCellSize, kGridCellSize, kGridCellSize };
+}
+
+static void DrawRoadCell(Sprite* roadSprite, Game* game, float cellCenterX, float cellCenterY)
+{
     constexpr float tileWorldSize = 0.1f;
+    const float pxPerUnit = Renderer::PxPerGameUnit();
     const float tilePx = tileWorldSize * pxPerUnit;
 
-    for (float wy = centerY-height/2; wy < centerY+height/2; wy += tileWorldSize)
+    for (float wy = cellCenterY - kGridCellSize / 2; wy < cellCenterY + kGridCellSize / 2; wy += tileWorldSize)
     {
-        for (float wx = centerX-width/2; wx < centerX+width/2; wx += tileWorldSize)
+        for (float wx = cellCenterX - kGridCellSize / 2; wx < cellCenterX + kGridCellSize / 2; wx += tileWorldSize)
         {
             Vector2 screenPos = Renderer::WorldToScreen(wx, wy, game->player, game->camera);
             DrawTile(roadSprite, screenPos, tilePx, tilePx);
@@ -33,22 +46,80 @@ void Tiling::DrawBrickRoad(Game* game, float centerX, float centerY, float width
     }
 }
 
-void Tiling::DrawAsphaltRoad(Game* game, float centerX, float centerY, float width, float height)
+std::vector<int> Tiling::CellRange(int fromCellId, int toCellId)
+{
+    std::vector<int> cellIds;
+    for (int cellId = fromCellId; cellId <= toCellId; cellId++) cellIds.push_back(cellId);
+    return cellIds;
+}
+
+void Tiling::DrawBrickRoad(Game* game, const std::vector<int>& cellIds)
+{
+    Sprite* roadSprite = game->spriteManager.getSprite(game->brickRoadSpriteId);
+    for (int cellId : cellIds)
+    {
+        Rectangle rect = CellWorldRect(cellId);
+        DrawRoadCell(roadSprite, game, rect.x + kGridCellSize / 2, rect.y + kGridCellSize / 2);
+    }
+}
+
+void Tiling::DrawAsphaltRoad(Game* game, const std::vector<int>& cellIds)
 {
     Sprite* roadSprite = game->spriteManager.getSprite(game->asphaltRoadSpriteId);
-    const float pxPerUnit = Renderer::PxPerGameUnit();
-
-    constexpr float tileWorldSize = 0.1f;
-    const float tilePx = tileWorldSize * pxPerUnit;
-
-    for (float wy = centerY-height/2; wy < centerY+height/2; wy += tileWorldSize)
+    for (int cellId : cellIds)
     {
-        for (float wx = centerX-width/2; wx < centerY+width/2; wx += tileWorldSize)
+        Rectangle rect = CellWorldRect(cellId);
+        DrawRoadCell(roadSprite, game, rect.x + kGridCellSize / 2, rect.y + kGridCellSize / 2);
+    }
+}
+
+void Tiling::DrawGridOverlay(Game* game)
+{
+    const float pxPerUnit = Renderer::PxPerGameUnit();
+    const float cellPx = kGridCellSize * pxPerUnit;
+
+    const float centerX = game->camera.latch ? game->player.x : game->camera.x;
+    const float centerY = game->camera.latch ? game->player.y : game->camera.y;
+
+    int colMin = std::max(0, static_cast<int>(std::floor((centerX - kGridOverlayRadius - kGridMinX) / kGridCellSize)));
+    int colMax = std::min(kGridCols - 1, static_cast<int>(std::ceil((centerX + kGridOverlayRadius - kGridMinX) / kGridCellSize)));
+    int rowMin = std::max(0, static_cast<int>(std::floor((centerY - kGridOverlayRadius - kGridMinY) / kGridCellSize)));
+    int rowMax = std::min(kGridRows - 1, static_cast<int>(std::ceil((centerY + kGridOverlayRadius - kGridMinY) / kGridCellSize)));
+
+    const Color gridColor = Color{ 0, 200, 0, 180 };
+
+    for (int row = rowMin; row <= rowMax; row++)
+    {
+        for (int col = colMin; col <= colMax; col++)
         {
-            Vector2 screenPos = Renderer::WorldToScreen(wx, wy, game->player, game->camera);
-            DrawTile(roadSprite, screenPos, tilePx, tilePx);
+            float cellCenterX = kGridMinX + (col + 0.5f) * kGridCellSize;
+            float cellCenterY = kGridMinY + (row + 0.5f) * kGridCellSize;
+            if (std::hypot(cellCenterX - centerX, cellCenterY - centerY) > kGridOverlayRadius) continue;
+
+            int cellId = row * kGridCols + col;
+            Vector2 screenPos = Renderer::WorldToScreen(cellCenterX, cellCenterY, game->player, game->camera);
+            Rectangle rect{ screenPos.x - cellPx / 2, screenPos.y - cellPx / 2, cellPx, cellPx };
+            DrawRectangleLinesEx(rect, 1.0f, gridColor);
+            DrawText(TextFormat("%d", cellId), static_cast<int>(rect.x + 2), static_cast<int>(rect.y + 2), 10, gridColor);
         }
     }
+}
+
+void Tiling::DrawGridBounds(Game* game)
+{
+    const float maxX = kGridMinX + kGridCols * kGridCellSize;
+    const float maxY = kGridMinY + kGridRows * kGridCellSize;
+
+    Vector2 minCornerScreen = Renderer::WorldToScreen(kGridMinX, kGridMinY, game->player, game->camera);
+    Vector2 maxCornerScreen = Renderer::WorldToScreen(maxX, maxY, game->player, game->camera);
+
+    const float left = std::min(minCornerScreen.x, maxCornerScreen.x);
+    const float right = std::max(minCornerScreen.x, maxCornerScreen.x);
+    const float top = std::min(minCornerScreen.y, maxCornerScreen.y);
+    const float bottom = std::max(minCornerScreen.y, maxCornerScreen.y);
+
+    const Color boundsColor = ORANGE;
+    DrawRectangleLinesEx(Rectangle{ left, top, right - left, bottom - top }, 2.0f, boundsColor);
 }
 
 static void DrawSidewalkRow(Game* game, const std::vector<EntityType>& rowTypes, Sprite* middle, Sprite* leftCorner, Sprite* rightCorner)

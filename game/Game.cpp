@@ -45,6 +45,8 @@ void Game::Update(InputManager& inputManager)
     }
     if (inputManager.showCollider) showCollider = !showCollider;
     if (inputManager.showInventory) showInventory = !showInventory;
+    if (inputManager.showGrid) showGrid = !showGrid;
+    if (inputManager.showGridBounds) showGridBounds = !showGridBounds;
 
     bool isMoving = inputManager.moveLeft || inputManager.moveRight || inputManager.moveUp || inputManager.moveDown;
     bool isRunning = inputManager.speedup && isMoving && playerEnergy > 0;

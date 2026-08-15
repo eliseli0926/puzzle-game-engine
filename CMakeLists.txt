@@ -53,7 +53,9 @@ add_executable(puzzle_game_engine
         systems/Renderer/Tiling.cpp
         systems/Renderer/Tiling.h
         systems/Renderer/CharMapping.cpp
-        systems/Renderer/CharMapping.h)
+        systems/Renderer/CharMapping.h
+        systems/Renderer/TilingSpecs.cpp
+)
 
 target_link_libraries(puzzle_game_engine PRIVATE raylib)
 target_include_directories(puzzle_game_engine PRIVATE ${raylib_SOURCE_DIR}/src)

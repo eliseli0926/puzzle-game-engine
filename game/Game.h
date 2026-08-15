@@ -20,6 +20,8 @@ struct Game
     MyCamera camera;
     bool showCollider = false;
     bool showInventory = false;
+    bool showGrid = false;
+    bool showGridBounds = false;
     SpriteManager spriteManager;
     AnimationSystem animationSystem;
     Inventory inventory;

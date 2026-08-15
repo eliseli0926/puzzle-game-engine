@@ -21,6 +21,8 @@ struct InputManager
 
     bool showCollider = false;
     bool showInventory = false;
+    bool showGrid = false;
+    bool showGridBounds = false;
 
     bool mouseLeftClicked = false;
     int mouseScreenX = 0;

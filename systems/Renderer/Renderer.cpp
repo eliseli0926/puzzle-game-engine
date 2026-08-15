@@ -13,7 +13,7 @@
 static float windowWidthPx;
 static float windowHeightPx;
 static float pxPerGameUnit;
-constexpr float kZoom = 0.5f;
+constexpr float kZoom = 1.0f;
 
 Vector2 Renderer::WorldToScreen(float worldX, float worldY, Entity& player, MyCamera& camera)
 {
@@ -118,9 +118,7 @@ void Renderer::DrawFrame(Game& game)
         game.camera.y = game.player.y;
     }
 
-    Tiling::DrawBrickRoad(&game, -1.5f, -0.2f, 4.0f, 2.0f);
-    Tiling::DrawBrickRoad(&game, -2.0f, -0.8f, 4.0f, 2.0f);
-    Tiling::DrawSidewalk(&game);
+    Tiling::LoadTiling(&game);
 
     std::vector<Entity*> drawOrder;
     drawOrder.reserve(game.entities.size() + 1);
@@ -158,7 +156,10 @@ void Renderer::DrawFrame(Game& game)
                        {}, 0, WHITE);
     }
 
-    constexpr int lineH = 20, fontSize = 16, numLines = 6;
+    if (game.showGrid) Tiling::DrawGridOverlay(&game);
+    if (game.showGridBounds) Tiling::DrawGridBounds(&game);
+
+    constexpr int lineH = 20, fontSize = 16, numLines = 8;
     const int hx = 10;
     const int hy = static_cast<int>(windowHeightPx) - 10 - fontSize - lineH * (numLines - 1);
     const Color dim = DARKGRAY;
@@ -168,6 +169,8 @@ void Renderer::DrawFrame(Game& game)
     DrawText("WASD: move camera", hx, hy + lineH * 3, fontSize, dim);
     DrawText("L: latch / unlatch camera", hx, hy + lineH * 4, fontSize, dim);
     DrawText("C: show/hide colliders", hx, hy + lineH * 5, fontSize, dim);
+    DrawText("T: show/hide placement grid", hx, hy + lineH * 6, fontSize, dim);
+    DrawText("B: show/hide grid bounds", hx, hy + lineH * 7, fontSize, dim);
 
     EndDrawing();
 }
