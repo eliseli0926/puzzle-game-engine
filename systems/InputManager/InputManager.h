@@ -20,18 +20,23 @@ struct InputManager
     bool cameraLatch = false;
 
     bool showCollider = false;
+    bool showInteraction = false;
     bool showInventory = false;
     bool showGrid = false;
     bool showGridBounds = false;
+    bool showInstructions = false;
 
     bool mouseLeftClicked = false;
+    bool enterPressed = false;
     int mouseScreenX = 0;
     int mouseScreenY = 0;
 
     bool speedup = false;
 
+    bool mouseLeftDown = false;
+    bool mouseLeftReleased = false;
+
     void Update();
-    bool isMouseOnEntity(Entity entity) const;
 };
 
 

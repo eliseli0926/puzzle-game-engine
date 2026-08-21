@@ -4,7 +4,6 @@
 
 #include "InputManager.h"
 #include "raylib.h"
-#include <algorithm>
 
 void InputManager::Update()
 {
@@ -19,27 +18,20 @@ void InputManager::Update()
     this->cameraLeft = IsKeyDown(KEY_A);
     this->cameraLatch = IsKeyPressed(KEY_L);
     this->showCollider = IsKeyPressed(KEY_C);
+    this->showInteraction = IsKeyPressed(KEY_N);
     this->showInventory = IsKeyPressed(KEY_I);
     this->showGrid = IsKeyPressed(KEY_G);
     this->showGridBounds = IsKeyPressed(KEY_B);
+    this->showInstructions = IsKeyPressed(KEY_TAB);
 
     this->mouseLeftClicked = IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
+    this->enterPressed = IsKeyPressed(KEY_SPACE);
     auto mousePos = GetMousePosition();
     this->mouseScreenX = (int)mousePos.x;
     this->mouseScreenY = (int)mousePos.y;
 
     this->speedup = IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);
-}
 
-bool InputManager::isMouseOnEntity(Entity entity) const
-{
-    if (!mouseLeftClicked) return false;
-    double windowWidthPx = GetScreenWidth();
-    double windowHeightPx = GetScreenHeight();
-    double pxPerGameUnit = std::min(windowWidthPx, windowHeightPx) / 2;
-    double mouseWorldX = (mouseScreenX - windowWidthPx / 2) / pxPerGameUnit;
-    double mouseWorldY = -((mouseScreenY - windowHeightPx / 2) / pxPerGameUnit);
-    float hw = entity.width / 2;
-    float hh = entity.height / 2;
-    return mouseWorldX >= entity.x - hw && mouseWorldX <= entity.x + hw && mouseWorldY >= entity.y - hh && mouseWorldY <= entity.y + hh;
+    this->mouseLeftDown = IsMouseButtonDown(MOUSE_BUTTON_LEFT);
+    this->mouseLeftReleased = IsMouseButtonReleased(MOUSE_BUTTON_LEFT);
 }

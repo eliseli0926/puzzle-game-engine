@@ -55,6 +55,12 @@ add_executable(puzzle_game_engine
         systems/Renderer/CharMapping.cpp
         systems/Renderer/CharMapping.h
         systems/Renderer/TilingSpecs.cpp
+        systems/Dialogue/DialogueSystem.cpp
+        systems/Dialogue/DialogueSystem.h
+        systems/Interaction/InteractionSystem.cpp
+        systems/Interaction/InteractionSystem.h
+        systems/Puzzle/SlidingPuzzle/SlidingPuzzleSystem.cpp
+        systems/Puzzle/SlidingPuzzle/SlidingPuzzleSystem.h
 )
 
 target_link_libraries(puzzle_game_engine PRIVATE raylib)

@@ -12,18 +12,27 @@
 #include "systems/InputManager/InputManager.h"
 #include "systems/Animation/SpriteManager.h"
 #include "systems/Animation/AnimationSystem.h"
+#include "systems/Dialogue/DialogueSystem.h"
+#include "systems/Interaction/InteractionSystem.h"
+#include "systems/Puzzle/SlidingPuzzle/SlidingPuzzleSystem.h"
 #include "InventorySystem/Inventory.h"
 
 struct Game
 {
+    float kZoom = 1.5f;
     std::vector<Entity> entities;
     MyCamera camera;
     bool showCollider = false;
+    bool showInteraction = false;
     bool showInventory = false;
     bool showGrid = false;
     bool showGridBounds = false;
+    bool showInstructions = false;
     SpriteManager spriteManager;
     AnimationSystem animationSystem;
+    DialogueSystem dialogueSystem;
+    InteractionSystem interactionSystem;
+    SlidingPuzzleSystem slidingPuzzleSystem;
     Inventory inventory;
     AnimationTypeId playerIdleAnimId;
     AnimationTypeId walkDownAnimId;
@@ -35,7 +44,6 @@ struct Game
     AnimationTypeId walkRightAnimId;
     AnimationTypeId runRightAnimId;
     Entity player;
-    float playerEnergy = 80.0f;
     SpriteId inventorySpriteId;
     SpriteId brickRoadCompleteSpriteId;
     SpriteId brickRoadLeft1SpriteId;
@@ -59,6 +67,8 @@ struct Game
     SpriteId sidewalkLeftCornerSpriteId;
     SpriteId sidewalkRightCornerSpriteId;
     SpriteId charsSpriteSheetId;
+    SpriteId frameSpriteId;
+    SpriteId manholeCoverMaxSpriteId;
 
     Entity* findEntityByType(EntityType type);
     void loadAssets();

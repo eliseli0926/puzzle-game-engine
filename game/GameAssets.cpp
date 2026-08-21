@@ -10,8 +10,12 @@ namespace
     constexpr float kHouseHeight = 0.9f;
     constexpr float kHouseCollisionOffsetX = -0.02f;
     constexpr float kHouseCollisionOffsetY = -0.08f;
-    constexpr float kHouseCollisionWidth = 0.46f;
-    constexpr float kHouseCollisionHeight = 0.52f;
+    constexpr float kHouseCollisionWidth = 0.44f;
+    constexpr float kHouseCollisionHeight = 0.58f;
+    constexpr float kHouseInteractionOffsetX = 0.0f;
+    constexpr float kHouseInteractionOffsetY = -0.28f;
+    constexpr float kHouseInteractionWidth = 0.17f;
+    constexpr float kHouseInteractionHeight = 0.4f;
     constexpr float kHouseSpacingX = 0.42f;
 
     Entity makeHouse(float x, float y, EntityType type, SpriteId spriteId)
@@ -21,6 +25,8 @@ namespace
             .width = kHouseWidth, .height = kHouseHeight,
             .cX = kHouseCollisionOffsetX, .cY = kHouseCollisionOffsetY,
             .cWidth = kHouseCollisionWidth, .cHeight = kHouseCollisionHeight,
+            .iX = kHouseInteractionOffsetX, .iY = kHouseInteractionOffsetY,
+            .iWidth = kHouseInteractionWidth, .iHeight = kHouseInteractionHeight,
             .type = type, .spriteId = spriteId
         };
     }
@@ -51,14 +57,14 @@ void Game::loadAssets()
     player = Entity { .x = 0.2f,  .y = 0.3f,  .width = 0.3f,  .height = 0.3f,  .cY = -0.08f,  .cWidth = 0.11f, .cHeight = 0.06f, .speed = 0.3f, .color = blue, .type = ENTITY_TYPE_PLAYER, .spriteId = playerSpriteId, .animationData = { .animationTypeId = walkDownAnimId } };
 
     SpriteId houseSpriteId = spriteManager.createSprite("assets/sprites/house.png", 1, 1);
-    addHouseRow(entities, 0.0f, 0.8f, kHouseSpacingX, houseSpriteId,{ ENTITY_TYPE_HOUSE_19, ENTITY_TYPE_HOUSE_18 });
-    addHouseRow(entities, -1.1f, 0.3f, kHouseSpacingX, houseSpriteId,{ ENTITY_TYPE_HOUSE_17, ENTITY_TYPE_HOUSE_16, ENTITY_TYPE_HOUSE_15, ENTITY_TYPE_HOUSE_14, ENTITY_TYPE_HOUSE_13 });
+    addHouseRow(entities, 0.0f, 0.8f, kHouseSpacingX, houseSpriteId,{ ENTITY_TYPE_HOUSE_18, ENTITY_TYPE_HOUSE_17 });
+    addHouseRow(entities, -1.1f, 0.3f, kHouseSpacingX, houseSpriteId,{ ENTITY_TYPE_HOUSE_16, ENTITY_TYPE_HOUSE_15, ENTITY_TYPE_HOUSE_14, ENTITY_TYPE_HOUSE_13, ENTITY_TYPE_HOUSE_12 });
 
     SpriteId churchSpriteId = spriteManager.createSprite("assets/sprites/church.png", 1, 1);
     Entity church { .x = 2.0f,  .y = -1.0f,  .width =  1.2f,  .height = 1.2f,  .cX = -0.008f,  .cY = -0.12f,  .cWidth = 0.87f,  .cHeight = 0.9f,  .type = ENTITY_TYPE_CHURCH,  .spriteId = churchSpriteId };
     entities.push_back(church);
 
-    addHouseRow(entities, -1.1f, -0.8f, kHouseSpacingX, houseSpriteId,{ ENTITY_TYPE_HOUSE_12, ENTITY_TYPE_HOUSE_11 });
+    addHouseRow(entities, -1.1f, -0.8f, kHouseSpacingX, houseSpriteId,{ ENTITY_TYPE_HOUSE_11, ENTITY_TYPE_HOUSE_10 });
 
     inventorySpriteId = spriteManager.createSprite("assets/sprites/slots.png", 1, 1);
     brickRoadCompleteSpriteId = spriteManager.createSprite("assets/sprites/brick_road_complete.png", 1, 1);
@@ -89,11 +95,11 @@ void Game::loadAssets()
     Entity archwayLeft { .x = -2.031f, .y = -1.34f,  .width =  0.82f,  .height = 1.045f,  .cX = -0.21f,  .cY = -0.2f,  .cWidth = 0.18f,  .cHeight = 0.42f,  .spriteId = archwayLeftSpriteId };
     entities.push_back(archwayLeft);
 
-    addHouseRow(entities, -2.525f, -1.38f, kHouseSpacingX, houseSpriteId,{ ENTITY_TYPE_HOUSE_10, ENTITY_TYPE_HOUSE_9, ENTITY_TYPE_HOUSE_8, ENTITY_TYPE_HOUSE_7, ENTITY_TYPE_HOUSE_6 });
-    addHouseRow(entities, -2.525f, -2.48f, kHouseSpacingX, houseSpriteId,{ ENTITY_TYPE_HOUSE_5, ENTITY_TYPE_HOUSE_4, ENTITY_TYPE_HOUSE_3, ENTITY_TYPE_HOUSE_2, ENTITY_TYPE_HOUSE_1 });
+    addHouseRow(entities, -2.525f, -1.38f, kHouseSpacingX, houseSpriteId,{ ENTITY_TYPE_HOUSE_9, ENTITY_TYPE_HOUSE_8, ENTITY_TYPE_HOUSE_7, ENTITY_TYPE_HOUSE_6, ENTITY_TYPE_HOUSE_5 });
+    addHouseRow(entities, -2.525f, -2.48f, kHouseSpacingX, houseSpriteId,{ ENTITY_TYPE_HOUSE_4, ENTITY_TYPE_HOUSE_3, ENTITY_TYPE_HOUSE_2, ENTITY_TYPE_HOUSE_1 });
 
     SpriteId schoolSpriteId = spriteManager.createSprite("assets/sprites/school.png", 1, 1);
-    Entity school { .x = 0.5f,  .y = -3.25f,  .width =  1.8f,  .height = 1.7f,  .cX = 0.0f,  .cY = -0.2f,  .cWidth = 1.58f,  .cHeight = 0.75f,  .type = ENTITY_TYPE_SCHOOL,  .spriteId = schoolSpriteId };
+    Entity school { .x = 0.4f,  .y = -3.25f,  .width =  1.8f,  .height = 1.7f,  .cX = 0.0f,  .cY = -0.2f,  .cWidth = 1.58f,  .cHeight = 0.75f,  .type = ENTITY_TYPE_SCHOOL,  .spriteId = schoolSpriteId };
     entities.push_back(school);
 
     charsSpriteSheetId = spriteManager.createSprite("assets/sprites/chars.png", 10, 8);
@@ -115,4 +121,16 @@ void Game::loadAssets()
     entities.push_back(streetlamp_5);
     Entity streetlamp_2 { .x = -3.55f, .y = -2.93f,  .width = 0.7f,  .height = 0.9f,  .cX = 0.02f,  .cY = -0.08f,  .cWidth = 0.06f,  .cHeight = 0.02f,  .spriteId = streetlampSpriteId };
     entities.push_back(streetlamp_2);
+
+    SpriteId manholeCoverSpriteId = spriteManager.createSprite("assets/sprites/manhole_cover_min.png", 1, 1);
+    Entity manholeCover_1 { .x = -0.58f, .y = 0.49f,  .width = 0.45f,  .height = 0.45f,  .type = ENTITY_TYPE_MANHOLE_COVER_1,  .spriteId = manholeCoverSpriteId,  .iWidth = 0.08f, .iHeight = 0.08f,  .iY = -0.17f };
+    entities.push_back(manholeCover_1);
+    manholeCoverMaxSpriteId = spriteManager.createSprite("assets/sprites/manhole_cover_max.png", 3, 3);
+
+    SpriteId postBoxSpriteId = spriteManager.createSprite("assets/sprites/post_box.png", 1, 1);
+    Entity postBox { .x = -0.6f, .y = -0.15f,  .width = 0.35f,  .height = 0.3f,  .cX = 0.0f,  .cY = -0.2f,  .cWidth = 0.05f,  .cHeight = 0.04f,  .type = ENTITY_TYPE_POST_BOX,  .spriteId = postBoxSpriteId };
+    entities.push_back(postBox);
+
+    frameSpriteId = spriteManager.createSprite("assets/sprites/frame.png", 1, 1);
+
 }

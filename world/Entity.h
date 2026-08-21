@@ -21,6 +21,12 @@ struct Entity
     float cY;
     float cWidth;
     float cHeight;
+
+    float iX;
+    float iY;
+    float iWidth;
+    float iHeight;
+
     float speed;
 
     GameColor color = blue;

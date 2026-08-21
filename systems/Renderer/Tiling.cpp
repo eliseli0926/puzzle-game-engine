@@ -143,11 +143,11 @@ void Tiling::DrawSidewalk(Game* game)
     Sprite* leftCorner = game->spriteManager.getSprite(game->sidewalkLeftCornerSpriteId);
     Sprite* rightCorner = game->spriteManager.getSprite(game->sidewalkRightCornerSpriteId);
 
-    DrawSidewalkRow(game, { ENTITY_TYPE_HOUSE_18, ENTITY_TYPE_HOUSE_19 }, middle, leftCorner, rightCorner);
-    DrawSidewalkRow(game, { ENTITY_TYPE_HOUSE_13, ENTITY_TYPE_HOUSE_14, ENTITY_TYPE_HOUSE_15, ENTITY_TYPE_HOUSE_16, ENTITY_TYPE_HOUSE_17 }, middle, leftCorner, rightCorner);
-    DrawSidewalkRow(game, { ENTITY_TYPE_HOUSE_11, ENTITY_TYPE_HOUSE_12 }, middle, leftCorner, rightCorner);
-    DrawSidewalkRow(game, { ENTITY_TYPE_HOUSE_6, ENTITY_TYPE_HOUSE_7, ENTITY_TYPE_HOUSE_8, ENTITY_TYPE_HOUSE_9, ENTITY_TYPE_HOUSE_10 }, middle, leftCorner, rightCorner);
-    DrawSidewalkRow(game, { ENTITY_TYPE_HOUSE_1, ENTITY_TYPE_HOUSE_2, ENTITY_TYPE_HOUSE_3, ENTITY_TYPE_HOUSE_4, ENTITY_TYPE_HOUSE_5 }, middle, leftCorner, rightCorner);
+    DrawSidewalkRow(game, { ENTITY_TYPE_HOUSE_17, ENTITY_TYPE_HOUSE_18 }, middle, leftCorner, rightCorner);
+    DrawSidewalkRow(game, { ENTITY_TYPE_HOUSE_12, ENTITY_TYPE_HOUSE_13, ENTITY_TYPE_HOUSE_14, ENTITY_TYPE_HOUSE_15, ENTITY_TYPE_HOUSE_16 }, middle, leftCorner, rightCorner);
+    DrawSidewalkRow(game, { ENTITY_TYPE_HOUSE_10, ENTITY_TYPE_HOUSE_11 }, middle, leftCorner, rightCorner);
+    DrawSidewalkRow(game, { ENTITY_TYPE_HOUSE_5, ENTITY_TYPE_HOUSE_6, ENTITY_TYPE_HOUSE_7, ENTITY_TYPE_HOUSE_8, ENTITY_TYPE_HOUSE_9 }, middle, leftCorner, rightCorner);
+    DrawSidewalkRow(game, { ENTITY_TYPE_HOUSE_1, ENTITY_TYPE_HOUSE_2, ENTITY_TYPE_HOUSE_3, ENTITY_TYPE_HOUSE_4 }, middle, leftCorner, rightCorner);
 
     if (Entity* church = game->findEntityByType(ENTITY_TYPE_CHURCH))
     {

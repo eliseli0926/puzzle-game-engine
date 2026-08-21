@@ -3,8 +3,6 @@
 //
 
 #include "Game.h"
-#include <cmath>
-#include <algorithm>
 
 Entity* Game::findEntityByType(EntityType type)
 {
@@ -22,6 +20,10 @@ void Game::onStart()
 
 void Game::Update(InputManager& inputManager)
 {
+    interactionSystem.update(*this);
+    dialogueSystem.update(*this, inputManager);
+    slidingPuzzleSystem.update(*this, inputManager);
+
     if (inputManager.cameraLatch) camera.latch = !camera.latch;
     if (inputManager.cameraUp)
     {
@@ -44,34 +46,37 @@ void Game::Update(InputManager& inputManager)
         camera.latch = false;
     }
     if (inputManager.showCollider) showCollider = !showCollider;
+    if (inputManager.showInteraction) showInteraction = !showInteraction;
     if (inputManager.showInventory) showInventory = !showInventory;
     if (inputManager.showGrid) showGrid = !showGrid;
     if (inputManager.showGridBounds) showGridBounds = !showGridBounds;
+    if (inputManager.showInstructions) showInstructions = !showInstructions;
 
-    bool isMoving = inputManager.moveLeft || inputManager.moveRight || inputManager.moveUp || inputManager.moveDown;
-    bool isRunning = inputManager.speedup && isMoving && playerEnergy > 0;
+    bool isMoving = !dialogueSystem.active && (inputManager.moveLeft || inputManager.moveRight || inputManager.moveUp || inputManager.moveDown);
+    bool isRunning = inputManager.speedup && isMoving;
 
     player.vx = 0;
-    if (inputManager.moveLeft)
+    if (!dialogueSystem.active)
     {
-        player.vx = isRunning ? -player.speed*2.5 : -player.speed;
-    }
-    else if (inputManager.moveRight)
-    {
-        player.vx = isRunning ? player.speed*2.5 : player.speed;
+        if (inputManager.moveLeft)
+        {
+            player.vx = isRunning ? -player.speed*2.5 : -player.speed;
+        }
+        else if (inputManager.moveRight)
+        {
+            player.vx = isRunning ? player.speed*2.5 : player.speed;
+        }
     }
 
     player.vy = 0;
-    if (inputManager.moveUp) player.vy = isRunning ? player.speed*2 : player.speed;
-    else if (inputManager.moveDown) player.vy = isRunning ? -player.speed*2 : -player.speed;
+    if (!dialogueSystem.active)
+    {
+        if (inputManager.moveUp) player.vy = isRunning ? player.speed*2 : player.speed;
+        else if (inputManager.moveDown) player.vy = isRunning ? -player.speed*2 : -player.speed;
+    }
 
     player.x += player.vx * frameDt;
     player.y += player.vy * frameDt;
-
-    constexpr float energyDrainPerSecond = 20.0f;
-    constexpr float energyRegenPerSecond = 30.0f;
-    if (isRunning) playerEnergy = std::max(0.0f, playerEnergy - energyDrainPerSecond * frameDt);
-    else playerEnergy = std::min(80.0f, inputManager.speedup && isMoving ? 0 : (playerEnergy + energyRegenPerSecond * frameDt));
 
     AnimationTypeId desiredAnimId;
     if (player.vy > 0) desiredAnimId = isRunning ? runUpAnimId : walkUpAnimId;
@@ -82,7 +87,5 @@ void Game::Update(InputManager& inputManager)
 
     bool alreadyPlaying = player.animationData.animationTypeId == desiredAnimId && player.animationData.state == AnimationData::PLAYING;
     if (!alreadyPlaying) AnimationSystem::startAnimation(player, desiredAnimId);
-
-
     animationSystem.update(*this, frameDt);
 }
