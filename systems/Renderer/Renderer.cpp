@@ -204,9 +204,7 @@ void Renderer::DrawFrame(Game& game)
             int tile = game.slidingPuzzleSystem.grid[i];
             if (tile == SlidingPuzzleSystem::kEmptyTile) continue;
 
-            Rectangle destRect = (i == game.slidingPuzzleSystem.draggedIndex)
-                ? game.slidingPuzzleSystem.draggedRect
-                : SlidingPuzzleSystem::GetCellRect(i);
+            Rectangle destRect = (i == game.slidingPuzzleSystem.draggedIndex) ? game.slidingPuzzleSystem.draggedRect : SlidingPuzzleSystem::GetCellRect(i);
             Rectangle tileSrcRect = tilesSprite->GetSourceRect(static_cast<uint16_t>(tile));
             DrawTexturePro(tilesSprite->texture2D, tileSrcRect, destRect, {}, 0, WHITE);
         }
