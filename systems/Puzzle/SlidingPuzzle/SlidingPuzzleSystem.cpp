@@ -65,7 +65,7 @@ void SlidingPuzzleSystem::open()
 
 void SlidingPuzzleSystem::shuffle()
 {
-    constexpr int kShuffleMoves = 150;
+    constexpr int kShuffleMoves = 200;
     for (int i = 0; i < kShuffleMoves; ++i)
     {
         int neighbors[4];

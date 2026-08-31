@@ -128,7 +128,7 @@ void Game::loadAssets()
     manholeCoverMaxSpriteId = spriteManager.createSprite("assets/sprites/manhole_cover_max.png", 3, 3);
 
     SpriteId postBoxSpriteId = spriteManager.createSprite("assets/sprites/post_box.png", 1, 1);
-    Entity postBox { .x = -0.7f, .y = -0.1f,  .width = 0.35f,  .height = 0.3f,  .cX = 0.0f,  .cY = -0.2f,  .cWidth = 0.05f,  .cHeight = 0.04f,  .type = ENTITY_TYPE_POST_BOX,  .spriteId = postBoxSpriteId };
+    Entity postBox { .x = -0.7f, .y = -0.1f,  .width = 0.35f,  .height = 0.3f,  .cX = 0.0f,  .cY = -0.07f,  .cWidth = 0.05f,  .cHeight = 0.04f,  .type = ENTITY_TYPE_POST_BOX,  .spriteId = postBoxSpriteId };
     entities.push_back(postBox);
 
     frameSpriteId = spriteManager.createSprite("assets/sprites/frame.png", 1, 1);
